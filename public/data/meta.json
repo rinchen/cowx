@@ -1,119 +1,118 @@
 {
-  "generatedAt": "2026-11-28T22:02:51.794Z",
+  "generatedAt": "2026-11-28T23:52:00.703Z",
   "version": "1.2.0",
   "sources": [
     {
       "id": "openmeteo",
       "status": "partial",
-      "fetchedAt": "2026-11-28T21:53:32.266Z",
+      "fetchedAt": "2026-11-28T23:41:03.167Z",
       "error": "nbm thunderstorm: HTTP 429 for https://api.open-meteo.com/v1/gfs?latitude=40.1528,40.4856,40.5153,40.0375,40.0875,40.2431,39.6433,39.6314,39.6042,39.6447,39.6556,39.6469,39.65,39.5867,39.5128,39.5022,39.5744,39.6297,39.6297,39.6042&longitude=-106.9086,-107.2597,-107.5464,-107.9131,-108.8047,-108.9389,-106.3781,-106.5222,-106.5165,-106.5942,-106.8286,-106.9517,-107.05,-106.4567,-106.3689,-106.1497,-106.0975,-106.0714,-106.0431,-105.9453&hourly=thunderstorm_probability&models=ncep_nbm_conus&timezo"
     },
     {
       "id": "openmeteo_aq",
       "status": "ok",
-      "fetchedAt": "2026-11-28T21:59:49.889Z"
+      "fetchedAt": "2026-11-28T23:49:24.695Z"
     },
     {
       "id": "openmeteo_climatology",
       "status": "skipped",
-      "fetchedAt": "2026-11-28T21:59:49.993Z"
+      "fetchedAt": "2026-11-28T23:49:24.783Z"
     },
     {
       "id": "nws",
       "status": "ok",
-      "fetchedAt": "2026-11-28T21:59:54.116Z"
+      "fetchedAt": "2026-11-28T23:49:28.955Z"
     },
     {
       "id": "coagmet",
       "status": "ok",
-      "fetchedAt": "2026-11-28T21:59:54.481Z"
+      "fetchedAt": "2026-11-28T23:49:29.419Z"
     },
     {
       "id": "aviation",
       "status": "ok",
-      "fetchedAt": "2026-11-28T22:00:03.648Z"
+      "fetchedAt": "2026-11-28T23:49:29.875Z"
     },
     {
       "id": "airgradient",
       "status": "ok",
-      "fetchedAt": "2026-11-28T22:00:05.178Z"
+      "fetchedAt": "2026-11-28T23:49:31.248Z"
     },
     {
       "id": "airnow",
       "status": "error",
-      "fetchedAt": "2026-11-28T22:01:25.493Z",
+      "fetchedAt": "2026-11-28T23:50:51.913Z",
       "error": "HTTP 410 for https://www.airnowapi.org/aq/observation/latLong/current/?format=application%2Fjson&latitude=39.800000000000004&longitude=-105&distance=50&API_KEY=[redacted] {\"WebServiceError\":[{\"Message\":\"This web service has been retired as of October 1, 2026. For more information, see https://docs.airnowapi.org/webservices/retired\"}]}; HTTP 410 for https://www.airnowapi.org/aq/observation/latLong/current/?format=application%2Fjson&latitude=39.800000000000004&longitude=-104.80000000000001&distanc"
     },
     {
       "id": "usgs",
       "status": "ok",
-      "fetchedAt": "2026-11-28T22:01:39.247Z"
+      "fetchedAt": "2026-11-28T23:51:09.664Z"
     },
     {
       "id": "snotel",
       "status": "ok",
-      "fetchedAt": "2026-11-28T22:02:10.884Z"
+      "fetchedAt": "2026-11-28T23:51:25.599Z"
     },
     {
       "id": "cdot",
       "status": "ok",
-      "fetchedAt": "2026-11-28T22:02:11.544Z"
+      "fetchedAt": "2026-11-28T23:51:26.810Z"
     },
     {
       "id": "cotrip",
       "status": "ok",
-      "fetchedAt": "2026-11-28T22:02:29.943Z"
+      "fetchedAt": "2026-11-28T23:51:46.715Z"
     },
     {
       "id": "cwop",
       "status": "partial",
-      "fetchedAt": "2026-11-28T22:02:38.960Z"
+      "fetchedAt": "2026-11-28T23:51:56.083Z"
     },
     {
       "id": "hms",
       "status": "partial",
-      "fetchedAt": "2026-11-28T22:02:39.261Z",
+      "fetchedAt": "2026-11-28T23:51:56.234Z",
       "error": "no HMS polygons near Colorado"
     },
     {
       "id": "spc_firewx",
       "status": "ok",
-      "fetchedAt": "2026-11-28T22:02:39.866Z"
+      "fetchedAt": "2026-11-28T23:51:56.521Z"
     },
     {
       "id": "nifc_fires",
       "status": "ok",
-      "fetchedAt": "2026-11-28T22:02:40.018Z"
+      "fetchedAt": "2026-11-28T23:51:56.707Z"
     },
     {
       "id": "burn_restrictions",
-      "status": "partial",
-      "fetchedAt": "2026-11-28T22:02:48.287Z",
-      "error": "HTTP 429 for COEM fire bans page"
+      "status": "ok",
+      "fetchedAt": "2026-11-28T23:51:56.914Z"
     },
     {
       "id": "space_weather",
       "status": "ok",
-      "fetchedAt": "2026-11-28T22:02:48.491Z"
+      "fetchedAt": "2026-11-28T23:51:57.110Z"
     },
     {
       "id": "colo_smoke_outlook",
       "status": "ok",
-      "fetchedAt": "2026-11-28T22:02:48.735Z"
+      "fetchedAt": "2026-11-28T23:51:57.344Z"
     },
     {
       "id": "firms",
       "status": "ok",
-      "fetchedAt": "2026-11-28T22:02:48.992Z"
+      "fetchedAt": "2026-11-28T23:51:57.591Z"
     },
     {
       "id": "cbrfc",
       "status": "ok",
-      "fetchedAt": "2026-11-28T22:02:51.794Z"
+      "fetchedAt": "2026-11-28T23:52:00.703Z"
     }
   ],
   "locationCount": 338,
-  "apiCalls": 390,
+  "apiCalls": 388,
   "forecastStaleCount": 0,
   "openmeteoCoverage": 338
 }
