@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-28T14:38:09.141Z",
+  "generatedAt": "2026-11-28T18:04:24.570Z",
   "kp": {
-    "value": 3,
-    "observed": "2026-11-28T14:33:00",
+    "value": 0,
+    "observed": "2026-11-28T18:00:00",
     "source": "planetary"
   },
   "boulder_kp": {
-    "value": 5,
-    "observed": "2026-11-28T14:30:00"
+    "value": 4.3000002,
+    "observed": "2026-11-28T17:59:00"
   },
   "sfi": {
     "value": 91,
@@ -27,7 +27,7 @@
       "scale": 0,
       "text": "none"
     },
-    "observed": "2026-11-28T14:36:00Z",
+    "observed": "2026-11-28T18:02:00Z",
     "forecast": [
       {
         "date": "2026-11-28",
@@ -77,30 +77,30 @@
     ]
   },
   "xray": {
-    "class": "B4.0",
-    "flux": 4.0412939483758237e-7,
-    "observed": "2026-11-28T14:35:00Z"
+    "class": "B4.7",
+    "flux": 4.6547918941541866e-7,
+    "observed": "2026-11-28T18:01:00Z"
   },
   "aurora_co": {
     "chance": "unlikely",
-    "detail": "Kp 3.0 — aurora unlikely at Colorado latitudes (estimate)."
+    "detail": "Kp 0.0 — aurora unlikely at Colorado latitudes (estimate)."
   },
   "hf": {
     "disclaimer": "Heuristic from SFI/Kp — not a real-time MUF product. Check SWPC / prop maps for openings.",
     "day": {
-      "80m": "poor",
-      "40m": "fair",
-      "20m": "fair",
-      "15m": "fair",
-      "10m": "poor",
+      "80m": "fair",
+      "40m": "good",
+      "20m": "good",
+      "15m": "good",
+      "10m": "fair",
       "6m": "poor"
     },
     "night": {
-      "80m": "good",
-      "40m": "good",
-      "20m": "poor",
-      "15m": "poor",
-      "10m": "poor",
+      "80m": "excellent",
+      "40m": "excellent",
+      "20m": "fair",
+      "15m": "fair",
+      "10m": "fair",
       "6m": "poor"
     }
   },
