@@ -56,7 +56,8 @@ cowx/   # repo directory (brand: COWX)
     ├── preview.yml           # PR preview sites under /pr-preview/pr-N/ on gh-pages
     ├── pages.yml             # Deploy UI to gh-pages on code pushes (preserves data/)
     ├── update-weather.yml    # Scheduled fetch (~45m target) + deploy + failure notify
-    └── check-stale-data.yml  # Every 30m: dispatch Update Weather at ≥ 90m; Discord + red only at ≥ 120m
+    ├── keepalive-loop.yml    # Self-sustaining 15m dispatcher for check-stale-data.yml
+    └── check-stale-data.yml  # Dispatch Update Weather at ≥ 90m; Discord + red only at ≥ 120m
 ```
 
 ### Key artifacts
