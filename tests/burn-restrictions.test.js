@@ -5,16 +5,17 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   normalizeCountyKey,
-  parseCoemRestrictionHtml,
+  parseFireRestrictionKml,
+  parseRestrictionStatusText,
   buildRestrictionForLocation,
   fetchBurnRestrictions,
-  fetchCoemHtml,
+  fetchFireRestrictionKml,
   mergeFireRestrictions,
 } from '../scripts/fetch/adapters/burn-restrictions.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const linksPath = path.join(__dirname, '../scripts/locations/co-fire-restriction-links.json');
-const fixturePath = path.join(__dirname, 'fixtures/coem-fire-bans.html');
+const fixturePath = path.join(__dirname, 'fixtures/dhsem-fire-restrictions.kml');
 
 /** @returns {Promise<void>} */
 const noSleep = async () => {};
@@ -46,14 +47,31 @@ describe('burn restrictions helpers', () => {
     assert.equal(normalizeCountyKey('BOULDER COUNTY & CITY'), 'boulder');
   });
 
-  it('parses COEM HTML into county status map', async () => {
-    const html = await readFile(fixturePath, 'utf8');
-    const map = parseCoemRestrictionHtml(html);
-    assert.equal(map.get('adams'), 'restriction_reported');
+  it('maps DHSEM description variants to statuses', () => {
+    assert.equal(parseRestrictionStatusText('No Fire Restrictions Reported'), 'none_reported');
+    assert.equal(parseRestrictionStatusText('No restrictions reported'), 'none_reported');
+    assert.equal(parseRestrictionStatusText('No Fire restrictions in reported'), 'none_reported');
+    assert.equal(
+      parseRestrictionStatusText('No Fire Restrictions Reported | Automatic on Red Flag Days'),
+      'none_reported',
+    );
+    assert.equal(parseRestrictionStatusText('Fire Restrictions Reported'), 'restriction_reported');
+    assert.equal(
+      parseRestrictionStatusText('Red Flag Warning = Automatic Fire Restrictions'),
+      null,
+    );
+  });
+
+  it('parses the DHSEM KML into county status map', async () => {
+    const kml = await readFile(fixturePath, 'utf8');
+    const map = parseFireRestrictionKml(kml);
+    assert.equal(map.get('adams'), 'none_reported');
+    assert.equal(map.get('alamosa'), 'restriction_reported');
     assert.equal(map.get('bent'), 'none_reported');
     assert.equal(map.get('boulder'), 'restriction_reported');
-    assert.equal(map.get('phillips'), 'none_reported');
-    assert.equal(map.get('hinsdale'), 'restriction_reported');
+    assert.equal(map.get('chaffee'), 'none_reported');
+    assert.equal(map.get('costilla'), 'none_reported');
+    assert.equal(map.get('denver'), 'restriction_reported');
   });
 
   it('builds unknown status with county link when not in map', () => {
@@ -81,8 +99,8 @@ describe('burn restrictions helpers', () => {
     assert.match(payload.disclaimer, /Verify/i);
   });
 
-  it('fetchBurnRestrictions uses fixture HTML and curated links', async () => {
-    const html = await readFile(fixturePath, 'utf8');
+  it('fetchBurnRestrictions uses fixture KML and curated links', async () => {
+    const kml = await readFile(fixturePath, 'utf8');
     const result = await fetchBurnRestrictions(
       [
         {
@@ -106,32 +124,32 @@ describe('burn restrictions helpers', () => {
           elevation_ft: 4000,
         },
       ],
-      { fetchHtml: async () => html, linksPath },
+      { fetchKml: async () => kml, linksPath },
     );
     assert.equal(result.status, 'ok');
     assert.equal(result.scrapeOk, true);
-    assert.equal(result.bySlug.get('brighton')?.status, 'restriction_reported');
+    assert.equal(result.bySlug.get('brighton')?.status, 'none_reported');
     assert.equal(result.bySlug.get('las-animas')?.status, 'none_reported');
     assert.ok(result.bySlug.get('brighton')?.countyUrl);
     assert.ok(result.bySlug.get('brighton')?.statewideUrls?.length >= 1);
   });
 
-  it('retries COEM 429 then succeeds', async () => {
-    const html = await readFile(fixturePath, 'utf8');
+  it('retries the KML fetch on 429 then succeeds', async () => {
+    const kml = await readFile(fixturePath, 'utf8');
     let attempts = 0;
-    const fetched = await fetchCoemHtml({
+    const fetched = await fetchFireRestrictionKml({
       sleepFn: noSleep,
       fetchImpl: async () => {
         attempts += 1;
         if (attempts === 1) {
           return mockResponse(429, 'rate limited', { 'retry-after': '1' });
         }
-        return mockResponse(200, html);
+        return mockResponse(200, kml);
       },
     });
     assert.equal(attempts, 2);
     assert.equal(fetched.calls, 2);
-    assert.match(fetched.html, /ADAMS/i);
+    assert.match(fetched.kml, /ADAMS/i);
 
     const result = await fetchBurnRestrictions(
       [
@@ -154,7 +172,7 @@ describe('burn restrictions helpers', () => {
           return async () => {
             n += 1;
             if (n === 1) return mockResponse(429, 'rate limited');
-            return mockResponse(200, html);
+            return mockResponse(200, kml);
           };
         })(),
       },
@@ -162,10 +180,10 @@ describe('burn restrictions helpers', () => {
     assert.equal(result.scrapeOk, true);
     assert.equal(result.status, 'ok');
     assert.equal(result.calls, 2);
-    assert.equal(result.bySlug.get('brighton')?.status, 'restriction_reported');
+    assert.equal(result.bySlug.get('brighton')?.status, 'none_reported');
   });
 
-  it('marks scrapeOk false when all COEM attempts fail', async () => {
+  it('marks scrapeOk false when all KML attempts fail', async () => {
     const result = await fetchBurnRestrictions(
       [
         {
@@ -193,7 +211,8 @@ describe('burn restrictions helpers', () => {
     assert.ok(result.bySlug.get('brighton')?.countyUrl);
   });
 
-  it('mergeFireRestrictions carries prior status when scrape fails', () => {
+  it('mergeFireRestrictions carries recent prior status when scrape fails', () => {
+    const now = Date.parse('2026-12-02T12:00:00.000Z');
     const fresh = {
       county: 'Adams',
       status: 'unknown',
@@ -208,20 +227,48 @@ describe('burn restrictions helpers', () => {
         county: 'Adams',
         status: 'restriction_reported',
         countyUrl: 'https://example.com/adams-old',
-        updatedAt: '2026-07-25T18:53:00.000Z',
+        updatedAt: '2026-12-02T06:53:00.000Z',
       },
     };
 
-    const merged = mergeFireRestrictions(fresh, prior, false);
+    const merged = mergeFireRestrictions(fresh, prior, false, now);
     assert.equal(merged.status, 'restriction_reported');
-    assert.equal(merged.updatedAt, '2026-07-25T18:53:00.000Z');
+    assert.equal(merged.updatedAt, '2026-12-02T06:53:00.000Z');
     assert.equal(merged.countyUrl, 'https://example.com/adams-new');
 
-    const trusted = mergeFireRestrictions(fresh, prior, true);
+    const trusted = mergeFireRestrictions(fresh, prior, true, now);
     assert.equal(trusted.status, 'unknown');
     assert.equal(trusted.updatedAt, null);
 
-    const noPrior = mergeFireRestrictions(fresh, null, false);
+    const noPrior = mergeFireRestrictions(fresh, null, false, now);
     assert.equal(noPrior.status, 'unknown');
+  });
+
+  it('mergeFireRestrictions drops carry-forward older than 24 hours', () => {
+    const now = Date.parse('2026-12-02T12:00:00.000Z');
+    const fresh = {
+      county: 'Adams',
+      status: 'unknown',
+      redFlagNote: true,
+      countyUrl: 'https://example.com/adams-new',
+      statewideUrls: [],
+      updatedAt: null,
+      disclaimer: 'Verify',
+    };
+    const stalePrior = {
+      fire_restrictions: {
+        county: 'Adams',
+        status: 'none_reported',
+        updatedAt: '2026-11-30T12:00:00.000Z',
+      },
+    };
+    const merged = mergeFireRestrictions(fresh, stalePrior, false, now);
+    assert.equal(merged.status, 'unknown');
+    assert.equal(merged.updatedAt, null);
+
+    const missingTimestamp = {
+      fire_restrictions: { county: 'Adams', status: 'none_reported' },
+    };
+    assert.equal(mergeFireRestrictions(fresh, missingTimestamp, false, now).status, 'unknown');
   });
 });

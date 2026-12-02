@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Colorado County Fire Restrictions [DHSEM]</name>
+    <Placemark>
+      <name>Adams</name>
+      <description><![CDATA[description: No Fire Restrictions Reported<br>Red Flag Warning = Automatic Fire Restrictions<br><br>Link to County Website: http://www.adcogov.org/fire-restrictions-burn-permits<br><br>Geographic Name: Adams County, Colorado]]></description>
+      <ExtendedData>
+        <Data name="description">
+          <value>No Fire Restrictions Reported
+Red Flag Warning = Automatic Fire Restrictions
+
+Link to County Website: http://www.adcogov.org/fire-restrictions-burn-permits
+</value>
+        </Data>
+        <Data name="Geographic Name">
+          <value>Adams County, Colorado</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name>Alamosa</name>
+      <description><![CDATA[description: Fire Restrictions Reported <br>Red Flag Warning = Fire Restrictions<br>Geographic Name: Alamosa County, Colorado]]></description>
+      <ExtendedData>
+        <Data name="description">
+          <value>Fire Restrictions Reported
+Red Flag Warning = Fire Restrictions
+</value>
+        </Data>
+        <Data name="Geographic Name">
+          <value>Alamosa County, Colorado</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name>Bent</name>
+      <description><![CDATA[description: No restrictions reported<br>Geographic Name: Bent County, Colorado]]></description>
+      <ExtendedData>
+        <Data name="description">
+          <value>No restrictions reported
+</value>
+        </Data>
+        <Data name="Geographic Name">
+          <value>Bent County, Colorado</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name>Boulder</name>
+      <description><![CDATA[description: Fire Restrictions Reported<br>Geographic Name: Boulder County, Colorado]]></description>
+      <ExtendedData>
+        <Data name="description">
+          <value>Fire Restrictions Reported
+</value>
+        </Data>
+        <Data name="Geographic Name">
+          <value>Boulder County, Colorado</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name>Chaffee</name>
+      <description><![CDATA[description: No Fire restrictions in reported<br>Geographic Name: Chaffee County, Colorado]]></description>
+      <ExtendedData>
+        <Data name="description">
+          <value>No Fire restrictions in reported
+</value>
+        </Data>
+        <Data name="Geographic Name">
+          <value>Chaffee County, Colorado</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name>Costilla</name>
+      <description><![CDATA[description: No Fire Restrictions Reported | Automatic on Red Flag Days<br>Geographic Name: Costilla County, Colorado]]></description>
+      <ExtendedData>
+        <Data name="description">
+          <value>No Fire Restrictions Reported | Automatic on Red Flag Days
+</value>
+        </Data>
+        <Data name="Geographic Name">
+          <value>Costilla County, Colorado</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+    <Placemark>
+      <name>Denver</name>
+      <description><![CDATA[description: Fire Restrictions Reported<br>Geographic Name: Denver County, Colorado]]></description>
+      <ExtendedData>
+        <Data name="description">
+          <value>Fire Restrictions Reported
+</value>
+        </Data>
+        <Data name="Geographic Name">
+          <value>Denver County, Colorado</value>
+        </Data>
+      </ExtendedData>
+    </Placemark>
+  </Document>
+</kml>
