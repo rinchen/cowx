@@ -9,8 +9,9 @@ name: Check Stale Data
 #                       run is in progress, queued, or just succeeded (~10m).
 # GitHub often delays weather crons by 1–3h, so the recoverable tier must not
 # page anyone; an in-flight or just-finished fetch must not look like failure.
-# GitHub can also starve both schedules simultaneously. An independent
-# cron-job.org keepalive dispatches this workflow every 15m (see README).
+# GitHub can also starve both schedules simultaneously. The in-repo
+# keepalive-loop.yml dispatches this workflow every 15m; its own schedule is a
+# fallback.
 on:
   schedule:
     # Frequent lightweight tick — GitHub may delay, but more chances than */2h.
@@ -18,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       source:
-        description: Dispatch source (external keepalive uses "external")
+        description: Dispatch source (keepalive loop uses "loop")
         required: false
         default: manual
         type: string

@@ -1,0 +1,88 @@
+name: Watchdog Keepalive Loop
+
+# GitHub's `schedule` trigger is best-effort and can be delayed for hours.
+# This workflow provides an in-repo, no-external-provider keepalive: one job
+# dispatches Check Stale Data every 15 minutes, then re-arms itself before
+# GitHub's 6-hour job limit. A fallback schedule restarts the chain if it ever
+# stops.
+#
+# Tradeoff: this keeps one GitHub-hosted runner busy continuously. Disable this
+# workflow to stop the loop.
+
+on:
+  schedule:
+    # Fallback only. The running loop normally re-arms itself.
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Dispatch source (manual or fallback schedule)
+        required: false
+        default: manual
+        type: string
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: watchdog-keepalive
+  cancel-in-progress: false
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    # Stay under GitHub's 6-hour job limit; the loop stops before this.
+    timeout-minutes: 355
+    steps:
+      - name: Record trigger source
+        env:
+          TRIGGER_SOURCE: ${{ inputs.source || github.event_name }}
+        run: echo "keepalive-loop trigger_source=${TRIGGER_SOURCE}"
+
+      - name: Dispatch Check Stale Data every 15 minutes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          interval=900
+          # 5h45m leaves ~10m for the re-arm step before the job timeout.
+          deadline=$((SECONDS + 5 * 60 * 60 + 45 * 60))
+          dispatches=0
+          failures=0
+
+          while (( SECONDS < deadline )); do
+            if gh workflow run check-stale-data.yml \
+              --repo "${GITHUB_REPOSITORY}" \
+              --ref main \
+              -f source=loop; then
+              dispatches=$((dispatches + 1))
+              echo "keepalive-loop: dispatched check-stale-data (${dispatches})"
+            else
+              failures=$((failures + 1))
+              echo "::warning::keepalive-loop: check-stale-data dispatch failed (${failures})"
+            fi
+            sleep "${interval}"
+          done
+
+          echo "keepalive-loop: finished with ${dispatches} dispatches and ${failures} failures"
+
+      - name: Re-arm the loop
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          for attempt in 1 2 3; do
+            if gh workflow run keepalive-loop.yml \
+              --repo "${GITHUB_REPOSITORY}" \
+              --ref main \
+              -f source=rearm; then
+              echo "keepalive-loop: re-armed"
+              exit 0
+            fi
+            echo "::warning::keepalive-loop: re-arm attempt ${attempt} failed"
+            sleep 30
+          done
+          echo "::warning::keepalive-loop: could not re-arm; fallback schedule will restart it"
+          exit 0
