@@ -5,7 +5,7 @@
  * Fallback: status error/partial; location payloads get snotel: null.
  */
 
-import { fetchJson } from '../../lib/http.js';
+import { fetchJson, sleep } from '../../lib/http.js';
 import { assignNearestWithin, roundKm } from '../../lib/geo.js';
 import { toFiniteNumber } from '../../lib/parse.js';
 
@@ -13,6 +13,7 @@ const STATIONS_URL = 'https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stati
 const DATA_URL = 'https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data';
 const MAX_DISTANCE_KM = 50;
 const MIN_ELEVATION_FT = 7000;
+const FORBIDDEN_RETRY_DELAY_MS = 5_000;
 
 /**
  * @param {Date} d
@@ -20,6 +21,51 @@ const MIN_ELEVATION_FT = 7000;
  */
 function isoDate(d) {
   return d.toISOString().slice(0, 10);
+}
+
+/**
+ * Fetch JSON, retrying once on HTTP 403. AWDB occasionally blocks briefly
+ * (transient WAF / rate limiting) even though it returns 200 minutes later.
+ * The thrown Error carries a numeric `calls` property for meta accounting.
+ * @param {string} url
+ * @param {{
+ *   timeoutMs?: number,
+ *   retries?: number,
+ *   sleepFn?: (ms: number) => Promise<void>,
+ *   forbiddenRetryDelayMs?: number,
+ * }} [options]
+ * @returns {Promise<{ data: unknown, calls: number }>}
+ */
+async function fetchJsonWithForbiddenRetry(url, options = {}) {
+  const {
+    retries = 1,
+    sleepFn = sleep,
+    forbiddenRetryDelayMs = FORBIDDEN_RETRY_DELAY_MS,
+    ...fetchOptions
+  } = options;
+  let calls = 0;
+  /** @type {unknown} */
+  let lastErr;
+
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
+    calls += 1;
+    try {
+      return { data: await fetchJson(url, { retries: 2, ...fetchOptions }), calls };
+    } catch (err) {
+      lastErr = err;
+      const message = err instanceof Error ? err.message : String(err);
+      const status = Number(/^HTTP (\d{3})\b/.exec(message)?.[1]);
+      if (status === 403 && attempt < retries) {
+        await sleepFn(forbiddenRetryDelayMs * (attempt + 1));
+        continue;
+      }
+      break;
+    }
+  }
+
+  const err = lastErr instanceof Error ? lastErr : new Error(String(lastErr));
+  Object.assign(err, { calls });
+  throw err;
 }
 
 /**
@@ -160,9 +206,14 @@ export function mergeSnotelData(stations, dataRaw) {
 /**
  * @param {import('../../lib/types.js').Location[]} locations
  * @param {Map<string, any>} stationsByTriplet
+ * @param {string} [fetchedAt]
  * @returns {Map<string, object>}
  */
-export function assignNearestSnotel(locations, stationsByTriplet) {
+export function assignNearestSnotel(
+  locations,
+  stationsByTriplet,
+  fetchedAt = new Date().toISOString(),
+) {
   const candidates = [...stationsByTriplet.values()];
   const eligible = locations.filter(isSnotelEligibleLocation);
   return assignNearestWithin(eligible, candidates, MAX_DISTANCE_KM, (nearest) => {
@@ -178,6 +229,7 @@ export function assignNearestSnotel(locations, stationsByTriplet) {
       air_temp_f: s.air_temp_f,
       precipitation_24h_in: s.precipitation_24h_in,
       observed: s.observed,
+      fetchedAt,
       url: s.url,
     };
   });
@@ -185,16 +237,25 @@ export function assignNearestSnotel(locations, stationsByTriplet) {
 
 /**
  * @param {import('../../lib/types.js').Location[]} locations
+ * @param {{ sleepFn?: (ms: number) => Promise<void>, forbiddenRetryDelayMs?: number }} [opts]
  * @returns {Promise<{ status: string, bySlug: Map<string, object>, error?: string, calls: number }>}
  */
-export async function fetchSnotel(locations) {
+export async function fetchSnotel(locations, opts = {}) {
   const bySlug = new Map();
   let calls = 0;
+  const retryOpts = {
+    sleepFn: opts.sleepFn,
+    forbiddenRetryDelayMs: opts.forbiddenRetryDelayMs,
+  };
 
   try {
-    calls += 1;
-    const stationsRaw = await fetchJson(STATIONS_URL, { timeoutMs: 90_000, retries: 2 });
-    const stations = filterCoSnotelStations(stationsRaw);
+    const stationsResult = await fetchJsonWithForbiddenRetry(STATIONS_URL, {
+      timeoutMs: 90_000,
+      retries: 1,
+      ...retryOpts,
+    });
+    calls += stationsResult.calls;
+    const stations = filterCoSnotelStations(stationsResult.data);
     if (stations.length === 0) {
       return { status: 'error', bySlug, error: 'no CO SNOTEL stations found', calls };
     }
@@ -207,9 +268,13 @@ export async function fetchSnotel(locations) {
       `&elements=SNWD,WTEQ,PREC,TOBS&duration=DAILY` +
       `&beginDate=${isoDate(begin)}&endDate=${isoDate(end)}`;
 
-    calls += 1;
-    const dataRaw = await fetchJson(dataUrl, { timeoutMs: 120_000, retries: 2 });
-    const merged = mergeSnotelData(stations, dataRaw);
+    const dataResult = await fetchJsonWithForbiddenRetry(dataUrl, {
+      timeoutMs: 120_000,
+      retries: 1,
+      ...retryOpts,
+    });
+    calls += dataResult.calls;
+    const merged = mergeSnotelData(stations, dataResult.data);
     if (merged.size === 0) {
       return { status: 'error', bySlug, error: 'no SNOTEL readings parsed', calls };
     }
@@ -226,6 +291,9 @@ export async function fetchSnotel(locations) {
         : {}),
     };
   } catch (err) {
+    if (err && typeof err === 'object' && typeof err.calls === 'number') {
+      calls += err.calls;
+    }
     return {
       status: 'error',
       bySlug,

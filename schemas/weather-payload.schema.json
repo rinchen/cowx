@@ -278,6 +278,8 @@
         "air_temp_f": { "type": ["number", "null"] },
         "precipitation_24h_in": { "type": ["number", "null"] },
         "observed": { "type": ["string", "null"] },
+        "fetchedAt": { "type": "string" },
+        "carriedForward": { "type": "boolean" },
         "url": { "type": "string" }
       }
     },
