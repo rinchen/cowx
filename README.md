@@ -67,6 +67,15 @@ GitHub scheduled workflows are best-effort and have delayed both the weather wor
    - Body: `{"ref":"main","inputs":{"source":"external"}}`
 3. Confirm that **Check Stale Data** appears in Actions with event `workflow_dispatch` about every 15 minutes.
 
+If live data stalls for hours, verify the keepalive is actually firing before assuming the weather fetch is broken:
+
+```bash
+gh api 'repos/rinchen/cowx/actions/workflows/check-stale-data.yml/runs?event=workflow_dispatch&per_page=1' \
+  --jq '.total_count'
+```
+
+A count of `0` (or no dispatch in the last ~15 minutes) means the cron-job.org job is disabled or misconfigured, or its PAT expired. Re-enable the job, rotate the token if needed, and confirm new `workflow_dispatch` runs appear. GitHub's own schedules cannot enforce the two-hour ceiling on their own.
+
 Store the token only in cron-job.org. Never commit it, add it to documentation, or print it in logs. Without the external keepalive, the GitHub schedules remain best-effort and cannot guarantee a two-hour ceiling.
 
 ## GitHub Actions secrets

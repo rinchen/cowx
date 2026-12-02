@@ -82,6 +82,7 @@ describe('fetchOpenMeteo with mocked fetch', () => {
     retryBackoffMs: 0,
     shortBackoffMs: 0,
     rateLimitDelayMs: 0,
+    nbmDelayMs: 0,
   };
 
   it('maps forecast + NBM into bySlug with astronomy and rf_comms', async () => {
@@ -116,6 +117,47 @@ describe('fetchOpenMeteo with mocked fetch', () => {
     assert.ok(row?.astronomy);
     assert.ok(row?.rf_comms);
     assert.ok(result.calls >= 1);
+  });
+
+  it('retries an NBM chunk once after a 429 and keeps the thunderstorm series', async () => {
+    let nbmCalls = 0;
+    globalThis.fetch = async (input) => {
+      const url = String(input);
+      if (url.includes('nbm_conus')) {
+        nbmCalls += 1;
+        if (nbmCalls === 1) {
+          return /** @type {Response} */ ({
+            ok: false,
+            status: 429,
+            text: async () => 'Minutely API request limit exceeded',
+            json: async () => ({}),
+          });
+        }
+        return /** @type {Response} */ ({
+          ok: true,
+          status: 200,
+          text: async () => '',
+          json: async () => ({
+            hourly: {
+              time: ['2026-07-22T12:00'],
+              thunderstorm_probability: [55],
+            },
+          }),
+        });
+      }
+      return /** @type {Response} */ ({
+        ok: true,
+        status: 200,
+        text: async () => '',
+        json: async () => omPayload(),
+      });
+    };
+
+    const result = await fetchOpenMeteo([denver], zeroDelays);
+    assert.equal(nbmCalls, 2);
+    assert.equal(result.status, 'ok');
+    const row = /** @type {Record<string, any>} */ (result.bySlug.get('denver'));
+    assert.equal(row.hourly.thunderstorm_probability?.[0], 55);
   });
 
   it('returns error when every chunk fails', async () => {

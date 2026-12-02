@@ -241,7 +241,7 @@ Approximate call budget per run (scales with catalog size; actual counts are wri
 | NIFC WFIGS nearby fires                             | 1 (CO incidents)                                                        | None              |
 | NASA FIRMS VIIRS hotspots                           | 1 (CO bbox, only if key set)                                            | `FIRMS_MAP_KEY`   |
 | CBRFC water-supply guidance                         | 1 (ESP JSON, nearest CO point per location)                             | None              |
-| COEM burn restrictions                              | 1 (HTML status + curated links)                                         | None              |
+| COEM/DHSEM burn restrictions                        | 1 (KML status + curated links)                                          | None              |
 | NOAA SWPC space weather                             | ~5 (scales, Kp, Boulder K, SFI, X-ray)                                  | None              |
 | CDPHE Colorado Smoke Blog (Blogspot RSS)            | 1 (latest post teaser → `colo-smoke-outlook.json`)                      | None              |
 | AirGradient                                         | 1 (public world current; CO-filtered)                                   | None              |

@@ -299,6 +299,66 @@ describe('fetchSnotel with mocked fetch', () => {
     assert.equal(result.bySlug.get('berthoud-pass')?.station_id, '1130');
   });
 
+  it('retries once on HTTP 403 from AWDB and still returns readings', async () => {
+    let stationCalls = 0;
+    globalThis.fetch = async (input) => {
+      const url = String(input);
+      if (url.includes('/stations') && !url.includes('stationTriplets')) {
+        stationCalls += 1;
+        if (stationCalls === 1) {
+          return /** @type {Response} */ ({
+            ok: false,
+            status: 403,
+            text: async () => 'Forbidden',
+            json: async () => ({}),
+          });
+        }
+        return /** @type {Response} */ ({
+          ok: true,
+          status: 200,
+          text: async () => '',
+          json: async () => snotelStationsFixture,
+        });
+      }
+      return /** @type {Response} */ ({
+        ok: true,
+        status: 200,
+        text: async () => '',
+        json: async () => [
+          {
+            stationTriplet: '1130:CO:SNTL',
+            data: [
+              {
+                stationElement: { elementCode: 'SNWD' },
+                values: [{ date: '2026-07-19', value: 12 }],
+              },
+            ],
+          },
+        ],
+      });
+    };
+
+    const result = await fetchSnotel(
+      [
+        {
+          slug: 'berthoud-pass',
+          name: 'Berthoud Pass',
+          lat: 39.8,
+          lon: -105.78,
+          region: 'mountains',
+          county: 'Grand',
+          wfo: 'BOU',
+          elevation_ft: 11307,
+        },
+      ],
+      { sleepFn: async () => {}, forbiddenRetryDelayMs: 0 },
+    );
+    assert.equal(stationCalls, 2);
+    assert.equal(result.status, 'ok');
+    assert.equal(result.calls, 3);
+    assert.equal(result.bySlug.get('berthoud-pass')?.station_id, '1130');
+  });
+
   it('returns error when station list fetch fails', async () => {
     globalThis.fetch = async () =>
       /** @type {Response} */ ({

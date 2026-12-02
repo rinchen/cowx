@@ -1,12 +1,16 @@
 /**
  * Colorado burn / fire restriction status + curated verification links.
- * Failure point: COEM HTML fetch/parse failure.
+ * Failure point: fire-restriction KML fetch/parse failure.
  * Fallback: status unknown + curated county/statewide links; never invent Stage 1/2.
+ *
+ * Source: the Colorado DHSEM county fire-restriction map that DFPC embeds at
+ * https://dfpc.colorado.gov/firerestriction. Google My Maps exposes the same
+ * live layer as KML. The old coemergency.com HTML page now redirects to a
+ * parked domain, so it can no longer be parsed.
  *
  * Note (2026-07): No single licensed statewide Stage 1/2 JSON exists on
  * data.colorado.gov. Restrictions are issued per county sheriff / land manager;
- * COEM HTML + curated county URLs remain the practical feed. Revisit if DFPC or
- * COEM publish an open GeoJSON/ArcGIS FeatureServer with clear redistribution terms.
+ * the DHSEM KML + curated county URLs remain the practical feed.
  */
 
 import { readFile } from 'node:fs/promises';
@@ -17,10 +21,15 @@ import { fetchWithTimeout, sleep, NWS_USER_AGENT } from '../../lib/http.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LINKS_PATH = path.resolve(__dirname, '../../locations/co-fire-restriction-links.json');
 
-// COEM host has no usable HTTPS (TLS handshake fails); Node fetch is fine over HTTP.
-const COEM_URL = 'http://www.coemergency.com/p/fire-bans-danger.html';
+/** DHSEM "Colorado County Fire Restrictions" layer embedded on DFPC's page. */
+const KML_URL =
+  'https://www.google.com/maps/d/kml?mid=1cEAhNHqp82AXABF8qU7k6sRFI4392V0e&forcekml=1';
 
 const DISCLAIMER = 'Verify with local sheriff / land manager before burning or campfires.';
+
+/** Never surface a carried-forward status older than this; show unknown instead. */
+const MAX_CARRY_FORWARD_MS = 24 * 60 * 60 * 1000;
+const FUTURE_SKEW_MS = 5 * 60 * 1000;
 
 const RETRYABLE_STATUS = new Set([429, 502, 503, 504]);
 const MAX_ATTEMPTS = 3;
@@ -48,68 +57,81 @@ export function normalizeCountyKey(name) {
 }
 
 /**
- * Parse COEM fire-restriction HTML into county → status.
- * Looks for H4 county headings followed by "Fire restrictions reported" /
- * "No fire restrictions reported" (case-insensitive).
- * @param {string} html
+ * Decode the XML entities that appear in My Maps KML.
+ * @param {unknown} value
+ * @returns {string}
+ */
+function decodeXmlEntities(value) {
+  return String(value ?? '')
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&');
+}
+
+/**
+ * @param {unknown} value
+ * @returns {string}
+ */
+function stripMarkup(value) {
+  return decodeXmlEntities(
+    String(value ?? '')
+      .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+      .replace(/<[^>]+>/g, ' '),
+  )
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Map a DHSEM description to a restriction status.
+ * Handles "No restrictions reported", "No Fire restrictions in reported",
+ * "No Fire Restrictions Reported | Automatic on Red Flag Days", and
+ * "Fire Restrictions Reported".
+ * @param {string} text
+ * @returns {RestrictionStatus | null}
+ */
+export function parseRestrictionStatusText(text) {
+  const value = String(text ?? '');
+  if (/\bno\b[^\n.]{0,60}\brestrictions?\b/i.test(value)) return 'none_reported';
+  if (/\brestrictions?\s+(?:in\s+)?reported\b/i.test(value)) return 'restriction_reported';
+  return null;
+}
+
+/**
+ * Parse the DHSEM KML into county → status.
+ * @param {string} kml
  * @returns {Map<string, RestrictionStatus>}
  */
-export function parseCoemRestrictionHtml(html) {
+export function parseFireRestrictionKml(kml) {
   /** @type {Map<string, RestrictionStatus>} */
   const map = new Map();
-  const raw = String(html ?? '');
+  const raw = String(kml ?? '');
+  const placemarks = raw.match(/<Placemark\b[^>]*>[\s\S]*?<\/Placemark>/gi) ?? [];
 
-  // Strip tags lightly for text matching across headings.
-  // End tags allow optional attrs/whitespace before `>` (browsers accept
-  // `</script >` / `</script foo>` even though they are parse errors).
-  const text = raw
-    .replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, ' ')
-    .replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, ' ')
-    .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<\/(?:p|div|h[1-6]|li|tr)\b[^>]*>/gi, '\n')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&amp;/gi, '&')
-    .replace(/\r/g, '');
-
-  const blocks = text.split(/\n+/);
-  let currentCounty = null;
-
-  for (const line of blocks) {
-    const trimmed = line.replace(/\s+/g, ' ').trim();
-    if (!trimmed) continue;
-
-    const countyMatch = trimmed.match(
-      /^([A-Z][A-Za-z .'-]+?)(?:\s+COUNTY(?:\s*(?:&|AND)\s*CITY)?)?\s*$/,
+  for (const block of placemarks) {
+    const nameMatch = block.match(/<name[^>]*>([\s\S]*?)<\/name>/i);
+    const dataMatch = block.match(
+      /<Data\s+name=["']description["'][^>]*>\s*<value>([\s\S]*?)<\/value>/i,
     );
-    // COEM uses ALL CAPS headings like "ADAMS COUNTY" or "BOULDER COUNTY & CITY"
-    const capsMatch = trimmed.match(
-      /^([A-Z][A-Z .'-]+?)(?:\s+COUNTY(?:\s*(?:&|AND)\s*CITY)?)?\s*$/,
-    );
-    if (
-      capsMatch &&
-      capsMatch[1].length > 2 &&
-      !/FIRE|FEDERAL|TRIBAL|LOCAL|OVERVIEW/.test(capsMatch[1])
-    ) {
-      const titleCase = capsMatch[1].toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
-      currentCounty = normalizeCountyKey(titleCase);
-      continue;
-    }
-    if (countyMatch && !/fire|restriction|federal|tribal/i.test(countyMatch[1])) {
-      currentCounty = normalizeCountyKey(countyMatch[1]);
-      continue;
-    }
+    const descMatch = block.match(/<description[^>]*>([\s\S]*?)<\/description>/i);
+    const description = stripMarkup(dataMatch?.[1] ?? descMatch?.[1] ?? '');
 
-    if (!currentCounty) continue;
-
-    if (/no\s+(?:local\s+)?fire\s+restrictions?\s+reported/i.test(trimmed)) {
-      map.set(currentCounty, 'none_reported');
-    } else if (/fire\s+restrictions?\s+reported/i.test(trimmed)) {
-      // "Fire restriction reported" (singular) also counts
-      if (!map.has(currentCounty) || map.get(currentCounty) === 'unknown') {
-        map.set(currentCounty, 'restriction_reported');
-      }
+    let county = stripMarkup(nameMatch?.[1] ?? '');
+    if (!county) {
+      const geo = description.match(/Geographic Name:\s*([^\n]+)/i);
+      county = geo ? geo[1].replace(/,\s*Colorado.*$/i, '').replace(/\s+County$/i, '') : '';
     }
+    county = county.replace(/\s+County(?:\s*&\s*City)?$/i, '').trim();
+    if (!county) continue;
+
+    const status = parseRestrictionStatusText(description);
+    if (!status) continue;
+    map.set(normalizeCountyKey(county), status);
   }
 
   return map;
@@ -164,30 +186,44 @@ export function buildRestrictionForLocation(loc, statusByCounty, links, updatedA
 }
 
 /**
- * When COEM scrape fails, keep curated links from the fresh payload but carry
- * forward the last known-good county status (and its updatedAt).
+ * Return the prior status only when its timestamp is recent enough to trust.
+ * @param {object | null | undefined} priorFr
+ * @param {number} now
+ * @returns {{ status: RestrictionStatus, updatedAt: string } | null}
+ */
+function freshCarryForward(priorFr, now) {
+  if (!priorFr || typeof priorFr !== 'object') return null;
+  const status = priorFr.status;
+  if (status !== 'restriction_reported' && status !== 'none_reported') return null;
+  const updatedAt = priorFr.updatedAt ?? null;
+  const updatedMs = Date.parse(String(updatedAt ?? ''));
+  if (!Number.isFinite(updatedMs)) return null;
+  const age = now - updatedMs;
+  if (age < -FUTURE_SKEW_MS || age > MAX_CARRY_FORWARD_MS) return null;
+  return { status, updatedAt: String(updatedAt) };
+}
+
+/**
+ * When the KML scrape fails, keep curated links from the fresh payload but
+ * carry forward the last known-good county status (and its updatedAt) only
+ * while it is younger than MAX_CARRY_FORWARD_MS. Older statuses fall back to
+ * `unknown` so the UI cannot show a stale "none reported" indefinitely.
  * @param {object | null | undefined} fresh
  * @param {object | null | undefined} prior
  * @param {boolean} scrapeOk
+ * @param {number} [now]
  * @returns {object | null}
  */
-export function mergeFireRestrictions(fresh, prior, scrapeOk) {
+export function mergeFireRestrictions(fresh, prior, scrapeOk, now = Date.now()) {
   if (!fresh || typeof fresh !== 'object') {
-    return prior?.fire_restrictions && typeof prior.fire_restrictions === 'object'
-      ? prior.fire_restrictions
-      : null;
+    const priorFr = prior?.fire_restrictions;
+    const carried = freshCarryForward(priorFr, now);
+    return carried && priorFr ? { ...priorFr, ...carried } : null;
   }
   if (scrapeOk) return fresh;
 
-  const priorFr = prior?.fire_restrictions;
-  const priorStatus = priorFr && typeof priorFr === 'object' ? priorFr.status : null;
-  if (priorStatus === 'restriction_reported' || priorStatus === 'none_reported') {
-    return {
-      ...fresh,
-      status: priorStatus,
-      updatedAt: priorFr.updatedAt ?? null,
-    };
-  }
+  const carried = freshCarryForward(prior?.fire_restrictions, now);
+  if (carried) return { ...fresh, ...carried };
   return fresh;
 }
 
@@ -208,16 +244,16 @@ function retryDelayMs(headers, attemptIndex) {
 }
 
 /**
- * Fetch COEM fire-bans HTML with retries on 429/5xx and network errors.
+ * Fetch the DHSEM fire-restriction KML with retries on 429/5xx and network errors.
  * On failure, the thrown Error has a numeric `calls` property for meta accounting.
  * @param {{
  *   fetchImpl?: typeof fetchWithTimeout,
  *   sleepFn?: (ms: number) => Promise<void>,
  *   timeoutMs?: number,
  * }} [opts]
- * @returns {Promise<{ html: string, calls: number }>}
+ * @returns {Promise<{ kml: string, calls: number }>}
  */
-export async function fetchCoemHtml(opts = {}) {
+export async function fetchFireRestrictionKml(opts = {}) {
   const fetchImpl = opts.fetchImpl ?? fetchWithTimeout;
   const sleepFn = opts.sleepFn ?? sleep;
   const timeoutMs = opts.timeoutMs ?? 45_000;
@@ -236,15 +272,15 @@ export async function fetchCoemHtml(opts = {}) {
 
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
     try {
-      const res = await fetchImpl(COEM_URL, {
+      const res = await fetchImpl(KML_URL, {
         timeoutMs,
         headers: { 'User-Agent': NWS_USER_AGENT },
       });
       calls += 1;
       if (res.ok) {
-        return { html: await res.text(), calls };
+        return { kml: await res.text(), calls };
       }
-      lastError = new Error(`HTTP ${res.status} for COEM fire bans page`);
+      lastError = new Error(`HTTP ${res.status} for DHSEM fire restrictions map`);
       if (!RETRYABLE_STATUS.has(res.status) || attempt === MAX_ATTEMPTS - 1) {
         fail(lastError);
       }
@@ -262,13 +298,13 @@ export async function fetchCoemHtml(opts = {}) {
     }
   }
 
-  fail(lastError ?? new Error('COEM fire bans page unavailable'));
+  fail(lastError ?? new Error('DHSEM fire restrictions map unavailable'));
 }
 
 /**
  * @param {import('../../lib/types.js').Location[]} locations
  * @param {{
- *   fetchHtml?: () => Promise<string>,
+ *   fetchKml?: () => Promise<string>,
  *   fetchImpl?: typeof fetchWithTimeout,
  *   sleepFn?: (ms: number) => Promise<void>,
  *   linksPath?: string,
@@ -295,23 +331,23 @@ export async function fetchBurnRestrictions(locations, opts = {}) {
   let scrapeOk = false;
 
   try {
-    let html;
-    if (opts.fetchHtml) {
-      html = await opts.fetchHtml();
+    let kml;
+    if (opts.fetchKml) {
+      kml = await opts.fetchKml();
     } else {
-      const fetched = await fetchCoemHtml({
+      const fetched = await fetchFireRestrictionKml({
         fetchImpl: opts.fetchImpl,
         sleepFn: opts.sleepFn,
       });
-      html = fetched.html;
+      kml = fetched.kml;
       calls += fetched.calls;
     }
-    statusByCounty = parseCoemRestrictionHtml(html);
+    statusByCounty = parseFireRestrictionKml(kml);
     if (statusByCounty.size > 0) {
       scrapeOk = true;
       updatedAt = new Date().toISOString();
     } else {
-      errors.push('COEM parse returned no counties');
+      errors.push('DHSEM KML parse returned no counties');
     }
   } catch (err) {
     if (err && typeof err === 'object' && typeof err.calls === 'number') {

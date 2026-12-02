@@ -344,7 +344,13 @@ export async function runFetch() {
       const openmeteoMissedSlug = !om;
       const providerDelay = forecastStale || aqCarriedForward || openmeteoMissedSlug;
       const gauge = usgs.bySlug.get(loc.slug) ?? null;
-      const snow = snotel.bySlug.get(loc.slug) ?? null;
+      let snow = snotel.bySlug.get(loc.slug) ?? null;
+      // A transient AWDB failure (e.g. HTTP 403) must not blank snowpack for every
+      // high-elevation location until the next good fetch. Carry the prior reading
+      // (with its original fetchedAt) only when the source itself failed.
+      if (!snow && snotel.status === 'error' && prior?.snotel && typeof prior.snotel === 'object') {
+        snow = { ...prior.snotel, carriedForward: true };
+      }
       const cdotRec = cdot.bySlug.get(loc.slug) ?? null;
       const cotripRec = /** @type {{
         rwis?: object | null,

@@ -2,13 +2,23 @@
  * AirNow observations — grid-deduped lat/lon then nearest-assign to all locations.
  * Failure point: missing key, rate limits.
  * Fallback: skipped/error/partial.
+ *
+ * Uses the 2026 replacement service `/aq/observation/current/ziplatlong/`.
+ * The legacy `/aq/observation/latLong/current/` endpoint was retired on
+ * 2026-10-01 and now returns HTTP 410. The new response is camelCase:
+ * `nowcastAQI`, `aqiCategoryName`, `reportingAreaName`, `parameterName`
+ * (with `OZONE` instead of `O3`), and a string `hourObserved`.
  */
 
 import { fetchJson, sleep } from '../../lib/http.js';
 import { assignNearestWithin, roundKm } from '../../lib/geo.js';
+import { toFiniteNumber } from '../../lib/parse.js';
 
 const GRID = 0.2;
 const DELAY_MS = 350;
+
+/** Keep the published shape stable for the UI (`O3`, not `OZONE`). */
+const PARAMETER_ALIASES = new Map([['OZONE', 'O3']]);
 
 /**
  * @param {number} n
@@ -16,6 +26,61 @@ const DELAY_MS = 350;
  */
 function roundGrid(n, step) {
   return Math.round(n / step) * step;
+}
+
+/**
+ * @param {unknown} value
+ * @returns {string | null}
+ */
+function parameterName(value) {
+  if (value == null) return null;
+  const raw = String(value).trim();
+  if (!raw) return null;
+  return PARAMETER_ALIASES.get(raw.toUpperCase()) ?? raw;
+}
+
+/**
+ * Normalize `hourObserved` (new API: `"09:00"`; legacy: `12`) to `HH:MM`.
+ * @param {unknown} value
+ * @returns {string | null}
+ */
+function normalizeHour(value) {
+  if (value == null) return null;
+  const raw = String(value).trim();
+  if (!raw) return null;
+  const match = raw.match(/^(\d{1,2})(?::(\d{2}))?/);
+  if (!match) return raw;
+  return `${match[1].padStart(2, '0')}:${match[2] ?? '00'}`;
+}
+
+/**
+ * Build the display timestamp from either the new or legacy response shape.
+ * @param {unknown} date
+ * @param {unknown} hour
+ * @returns {string | null}
+ */
+function observedAt(date, hour) {
+  const day = date == null ? '' : String(date).trim();
+  if (!day) return null;
+  const time = normalizeHour(hour);
+  return time ? `${day} ${time}` : day;
+}
+
+/**
+ * Normalize one AirNow row (new camelCase or legacy PascalCase).
+ * @param {Record<string, any>} row
+ */
+function normalizeObservation(row) {
+  return {
+    parameter: parameterName(row.parameterName ?? row.ParameterName),
+    aqi: toFiniteNumber(row.nowcastAQI ?? row.AQI ?? row.aqi),
+    category: row.aqiCategoryName ?? row.Category?.Name ?? null,
+    reporting_area: row.reportingAreaName ?? row.ReportingArea ?? null,
+    observed: observedAt(
+      row.dateObserved ?? row.DateObserved,
+      row.hourObserved ?? row.HourObserved,
+    ),
+  };
 }
 
 /**
@@ -52,22 +117,28 @@ export async function fetchAirNow(locations, env = process.env) {
     try {
       calls += 1;
       const url =
-        `https://www.airnowapi.org/aq/observation/latLong/current/?format=application/json` +
-        `&latitude=${point.lat}&longitude=${point.lon}&distance=50&API_KEY=${encodeURIComponent(key)}`;
+        `https://www.airnowapi.org/aq/observation/current/ziplatlong/?format=application/json` +
+        `&latitude=${point.lat}&longitude=${point.lon}` +
+        `&API_KEY=${encodeURIComponent(key)}`;
       const data = await fetchJson(url, { timeoutMs: 20_000, retries: 1 });
       if (!Array.isArray(data) || data.length === 0) continue;
 
+      const rows = data
+        .map((row) => normalizeObservation(row))
+        .filter((row) => row.parameter != null || row.aqi != null);
+      if (rows.length === 0) continue;
       const byParam = {};
-      for (const row of data) {
-        byParam[row.ParameterName] = {
-          aqi: row.AQI,
-          category: row.Category?.Name ?? null,
-          reporting_area: row.ReportingArea,
-          observed: `${row.DateObserved} ${row.HourObserved}`,
+      for (const row of rows) {
+        if (!row.parameter) continue;
+        byParam[row.parameter] = {
+          aqi: row.aqi,
+          category: row.category,
+          reporting_area: row.reporting_area,
+          observed: row.observed,
         };
       }
-      const overall = data.reduce(
-        (best, row) => (best == null || (row.AQI ?? 0) > (best.AQI ?? 0) ? row : best),
+      const overall = rows.reduce(
+        (best, row) => (best == null || (row.aqi ?? -1) > (best.aqi ?? -1) ? row : best),
         null,
       );
 
@@ -75,11 +146,11 @@ export async function fetchAirNow(locations, env = process.env) {
         lat: point.lat,
         lon: point.lon,
         payload: {
-          aqi: overall?.AQI ?? null,
-          category: overall?.Category?.Name ?? null,
-          parameter: overall?.ParameterName ?? null,
-          reporting_area: overall?.ReportingArea ?? null,
-          observed: overall ? `${overall.DateObserved} ${overall.HourObserved}` : null,
+          aqi: overall?.aqi ?? null,
+          category: overall?.category ?? null,
+          parameter: overall?.parameter ?? null,
+          reporting_area: overall?.reporting_area ?? null,
+          observed: overall?.observed ?? null,
           by_parameter: byParam,
           url: 'https://www.airnow.gov/',
         },

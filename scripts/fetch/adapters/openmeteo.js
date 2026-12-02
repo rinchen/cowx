@@ -17,6 +17,8 @@ const CHUNK = 20;
 const CHUNK_DELAY_MS = 10_000;
 const RETRY_BACKOFF_MS = 65_000;
 const RETRY_CHUNK = 15;
+/** Space the NBM calls out after the matching forecast call to avoid bursts. */
+const NBM_DELAY_MS = 4_000;
 
 /**
  * @param {import('../../lib/types.js').Location[]} chunk
@@ -273,35 +275,49 @@ export function attachAstronomy(payload, lat, lon, now = new Date()) {
  * @param {import('../../lib/types.js').Location[]} chunk
  * @param {Map<string, object>} bySlug
  * @param {string[]} errors
+ * @param {{ sleepFn?: (ms: number) => Promise<void>, nbmDelayMs?: number, rateLimitDelayMs?: number }} [opts]
  * @returns {Promise<number>} calls made
  */
-async function fetchAndMergeNbm(chunk, bySlug, errors) {
-  try {
-    const data = await fetchJson(buildNbmThunderstormUrl(chunk), {
-      timeoutMs: 90_000,
-      retries: 2,
-    });
-    const results = Array.isArray(data) ? data : [data];
-    for (let j = 0; j < chunk.length; j += 1) {
-      const loc = chunk[j];
-      const payload = bySlug.get(loc.slug);
-      if (!payload) continue;
-      const r = results[j];
-      mergeThunderstormProbability(
-        /** @type {ReturnType<typeof mapResult>} */ (payload),
-        r?.hourly ?? null,
-      );
+async function fetchAndMergeNbm(chunk, bySlug, errors, opts = {}) {
+  const sleepFn = opts.sleepFn ?? sleep;
+  const nbmDelayMs = opts.nbmDelayMs ?? NBM_DELAY_MS;
+  const rateLimitDelayMs = opts.rateLimitDelayMs ?? RETRY_BACKOFF_MS;
+  let calls = 0;
+
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    if (attempt === 0 && nbmDelayMs > 0) await sleepFn(nbmDelayMs);
+    try {
+      calls += 1;
+      const data = await fetchJson(buildNbmThunderstormUrl(chunk), {
+        timeoutMs: 90_000,
+        retries: 2,
+      });
+      const results = Array.isArray(data) ? data : [data];
+      for (let j = 0; j < chunk.length; j += 1) {
+        const loc = chunk[j];
+        const payload = bySlug.get(loc.slug);
+        if (!payload) continue;
+        const r = results[j];
+        mergeThunderstormProbability(
+          /** @type {ReturnType<typeof mapResult>} */ (payload),
+          r?.hourly ?? null,
+        );
+      }
+      return calls;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (msg.includes('429') && attempt === 0) {
+        console.warn('openmeteo: NBM 429 — waiting, then retrying chunk once');
+        await sleepFn(rateLimitDelayMs);
+        continue;
+      }
+      errors.push(`nbm thunderstorm: ${msg}`);
+      console.warn(`openmeteo: NBM thunderstorm fetch failed — ${msg}`);
+      return calls;
     }
-    return 1;
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    errors.push(`nbm thunderstorm: ${msg}`);
-    console.warn(`openmeteo: NBM thunderstorm fetch failed — ${msg}`);
-    if (msg.includes('429')) {
-      await sleep(RETRY_BACKOFF_MS);
-    }
-    return 1;
   }
+
+  return calls;
 }
 
 /**
@@ -311,6 +327,7 @@ async function fetchAndMergeNbm(chunk, bySlug, errors) {
  *   retryBackoffMs?: number,
  *   shortBackoffMs?: number,
  *   rateLimitDelayMs?: number,
+ *   nbmDelayMs?: number,
  * }} [opts]
  * @returns {Promise<{ status: string, bySlug: Map<string, object>, error?: string, calls: number }>}
  */
@@ -319,6 +336,7 @@ export async function fetchOpenMeteo(locations, opts = {}) {
   const retryBackoffMs = opts.retryBackoffMs ?? RETRY_BACKOFF_MS;
   const shortBackoffMs = opts.shortBackoffMs ?? 2000;
   const rateLimitDelayMs = opts.rateLimitDelayMs ?? RETRY_BACKOFF_MS;
+  const nbmDelayMs = opts.nbmDelayMs ?? NBM_DELAY_MS;
   const bySlug = new Map();
   let calls = 0;
   const errors = [];
@@ -340,7 +358,10 @@ export async function fetchOpenMeteo(locations, opts = {}) {
       attachAstronomy(mapped, loc.lat, loc.lon);
       bySlug.set(loc.slug, mapped);
     }
-    calls += await fetchAndMergeNbm(chunk, bySlug, errors);
+    calls += await fetchAndMergeNbm(chunk, bySlug, errors, {
+      nbmDelayMs,
+      rateLimitDelayMs,
+    });
     return true;
   }
 
@@ -389,7 +410,10 @@ export async function fetchOpenMeteo(locations, opts = {}) {
           attachAstronomy(mapped, loc.lat, loc.lon);
           bySlug.set(loc.slug, mapped);
         }
-        calls += await fetchAndMergeNbm(chunk, bySlug, errors);
+        calls += await fetchAndMergeNbm(chunk, bySlug, errors, {
+          nbmDelayMs,
+          rateLimitDelayMs,
+        });
       } catch (err) {
         errors.push(err instanceof Error ? err.message : String(err));
       }
