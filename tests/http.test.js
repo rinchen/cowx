@@ -6,6 +6,9 @@ import {
   fetchJson,
   fetchWithTimeout,
   formatFetchErrorCause,
+  httpStatusOf,
+  isExhaustedQuotaError,
+  isRateLimitError,
   isTransientFetchError,
   sanitizeErrorMessage,
   sanitizeUrlForError,
@@ -65,6 +68,64 @@ describe('isTransientFetchError', () => {
     assert.equal(
       isTransientFetchError(new Error('HTTP 500 for https://example.com/: boom')),
       false,
+    );
+  });
+});
+
+describe('isRateLimitError / isExhaustedQuotaError', () => {
+  it('classifies 429s from the status code and the message', () => {
+    const withStatus = Object.assign(new Error('HTTP 429 for https://x/: slow down'), {
+      status: 429,
+    });
+    assert.equal(isRateLimitError(withStatus), true);
+    assert.equal(isRateLimitError(new Error('HTTP 429 for https://x/: slow down')), true);
+    assert.equal(isRateLimitError(new Error('HTTP 500 for https://x/: boom')), false);
+  });
+
+  it('marks daily/hourly quota exhaustion as terminal for the run', () => {
+    const daily = Object.assign(
+      new Error(
+        'HTTP 429 for https://api.open-meteo.com/v1/forecast: {"reason":"Daily API request limit exceeded. Please try again tomorrow.","error":true}',
+      ),
+      { status: 429 },
+    );
+    assert.equal(isExhaustedQuotaError(daily), true);
+
+    const hourly = new Error('Hourly API request limit exceeded. Please try again later.');
+    assert.equal(isExhaustedQuotaError(hourly), true);
+
+    const minutely = new Error('HTTP 429 for https://x/: Minutely API request limit exceeded');
+    assert.equal(isRateLimitError(minutely), true);
+    assert.equal(isExhaustedQuotaError(minutely), false);
+  });
+});
+
+describe('fetchJson error status', () => {
+  /** @type {typeof globalThis.fetch | undefined} */
+  let originalFetch;
+
+  beforeEach(() => {
+    originalFetch = globalThis.fetch;
+  });
+  afterEach(() => {
+    if (originalFetch) globalThis.fetch = originalFetch;
+  });
+
+  it('preserves the HTTP status on the thrown error', async () => {
+    globalThis.fetch = async () =>
+      /** @type {Response} */ ({
+        ok: false,
+        status: 429,
+        text: async () => 'Daily API request limit exceeded',
+        json: async () => ({}),
+      });
+    await assert.rejects(
+      () => fetchJson('https://example.com/limited'),
+      (err) => {
+        assert.equal(httpStatusOf(err), 429);
+        assert.equal(isExhaustedQuotaError(err), true);
+        return true;
+      },
     );
   });
 });

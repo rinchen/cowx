@@ -66,6 +66,8 @@ jobs:
           AIRNOW_API_KEY: ${{ secrets.AIRNOW_API_KEY }}
           COTRIP_API_KEY: ${{ secrets.COTRIP_API_KEY }}
           FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
+          # Optional: paid Open-Meteo subscription key. Unset = free tier.
+          OPENMETEO_API_KEY: ${{ secrets.OPENMETEO_API_KEY }}
         # Must use `pnpm run fetch:data` — bare `pnpm fetch` is pnpm's
         # lockfile package-download builtin and never runs the weather orchestrator.
         run: pnpm run fetch:data

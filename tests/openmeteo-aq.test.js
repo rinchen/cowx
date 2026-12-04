@@ -212,4 +212,30 @@ describe('fetchOpenMeteoAq with mocked fetch', () => {
     assert.equal(result.bySlug.size, 0);
     assert.match(String(result.error), /HTTP 500/);
   });
+
+  it('aborts immediately on a daily quota 429 instead of retrying every chunk', async () => {
+    let calls = 0;
+    globalThis.fetch = async () => {
+      calls += 1;
+      return /** @type {Response} */ ({
+        ok: false,
+        status: 429,
+        text: async () =>
+          '{"reason":"Daily API request limit exceeded. Please try again tomorrow.","error":true}',
+        json: async () => ({}),
+      });
+    };
+
+    // 81 locations = 3 chunks of 40; only the first chunk should be attempted.
+    const result = await fetchOpenMeteoAq(locs(81), {
+      delayMs: 0,
+      retryBackoffMs: 0,
+      shortBackoffMs: 0,
+      rateLimitDelayMs: 0,
+    });
+    assert.equal(result.status, 'error');
+    assert.equal(result.bySlug.size, 0);
+    assert.equal(calls, 1);
+    assert.match(String(result.error), /Daily API request limit exceeded/);
+  });
 });

@@ -352,6 +352,7 @@ export async function waitForPagesBuild(options) {
 
   let lastStatus = 'not_found';
   let lastBuild = null;
+  let lastFetchError = '';
   let rerunsUsed = 0;
   let missingBuildRequestsUsed = 0;
   let consecutiveNotFound = 0;
@@ -359,7 +360,26 @@ export async function waitForPagesBuild(options) {
   const rerunTriggered = new Set();
 
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
-    const builds = await options.fetchBuilds();
+    // GitHub's API itself returns transient 5xx (observed 502 on
+    // /actions/runs?branch=gh-pages). A single blip must not fail the deploy
+    // gate while we still have polling budget left.
+    /** @type {Record<string, unknown>[]} */
+    let builds;
+    try {
+      builds = await options.fetchBuilds();
+      lastFetchError = '';
+    } catch (err) {
+      lastFetchError = err instanceof Error ? err.message : String(err);
+      onAttempt({
+        attempt,
+        maxAttempts,
+        status: 'api_error',
+        error: lastFetchError,
+        build: null,
+      });
+      if (attempt < maxAttempts) await sleep(sleepSecs * 1000);
+      continue;
+    }
     const result = classifyPagesBuild(builds, expect);
     lastStatus = result.status;
     lastBuild = result.build;
@@ -461,7 +481,7 @@ export async function waitForPagesBuild(options) {
   const budgetSecs = maxAttempts * sleepSecs;
   throw new PagesBuildWaitError(
     'timeout',
-    `Timed out after ~${budgetSecs}s waiting for GitHub Pages build (expect=${expect || 'any'}, last_status=${lastStatus})`,
+    `Timed out after ~${budgetSecs}s waiting for GitHub Pages build (expect=${expect || 'any'}, last_status=${lastStatus})${lastFetchError ? `, last_api_error=${lastFetchError.slice(0, 200)}` : ''}`,
     lastBuild,
   );
 }

@@ -162,6 +162,48 @@ export function isTransientFetchError(err) {
 }
 
 /**
+ * Open-Meteo signals hard budget exhaustion with a 429 whose body says
+ * "Daily/Hourly API request limit exceeded". Unlike a minutely burst limit,
+ * that budget will not recover inside a job run (and runners share egress IPs),
+ * so callers must stop instead of backing off per chunk.
+ */
+const HARD_QUOTA_RE = /\b(?:daily|hourly)\s+api\s+request\s+limit\s+exceeded\b/i;
+
+/**
+ * @param {unknown} err
+ * @returns {number | null}
+ */
+export function httpStatusOf(err) {
+  const status = /** @type {{ status?: unknown }} */ (err)?.status;
+  const n = Number(status);
+  return Number.isInteger(n) && n > 0 ? n : null;
+}
+
+/**
+ * True for HTTP 429 / upstream rate-limit messages (any scope).
+ * @param {unknown} err
+ * @returns {boolean}
+ */
+export function isRateLimitError(err) {
+  if (!(err instanceof Error)) return false;
+  if (httpStatusOf(err) === 429 || /^HTTP 429\b/.test(err.message)) return true;
+  return /api request limit exceeded/i.test(err.message);
+}
+
+/**
+ * True when the upstream quota is exhausted for the day/hour and retrying
+ * inside this run is pointless.
+ * @param {unknown} err
+ * @returns {boolean}
+ */
+export function isExhaustedQuotaError(err) {
+  if (!(err instanceof Error)) return false;
+  if (HARD_QUOTA_RE.test(err.message)) return true;
+  const cause = /** @type {{ message?: unknown } | undefined} */ (err.cause);
+  return typeof cause?.message === 'string' && HARD_QUOTA_RE.test(cause.message);
+}
+
+/**
  * @param {string} url
  * @param {RequestInit & { timeoutMs?: number, retries?: number }} [options]
  * @returns {Promise<Response>}
@@ -220,7 +262,11 @@ export async function fetchJson(url, options = {}) {
     const body = await res.text().catch(() => '');
     const safeUrl = sanitizeUrlForError(url);
     const snippet = sanitizeErrorMessage(body.slice(0, 200));
-    throw new Error(`HTTP ${res.status} for ${safeUrl}: ${snippet}`);
+    const err = new Error(`HTTP ${res.status} for ${safeUrl}: ${snippet}`);
+    // Preserve the status so adapters can distinguish rate limits / quota
+    // exhaustion from generic upstream failures.
+    /** @type {{ status?: number }} */ (err).status = res.status;
+    throw err;
   }
   return res.json();
 }

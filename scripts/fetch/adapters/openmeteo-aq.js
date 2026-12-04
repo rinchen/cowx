@@ -2,7 +2,8 @@
  * Open-Meteo Air Quality — PM2.5 / European AQI style fields.
  */
 
-import { fetchJson, sleep } from '../../lib/http.js';
+import { fetchJson, isExhaustedQuotaError, isRateLimitError, sleep } from '../../lib/http.js';
+import { openMeteoBaseUrl, withOpenMeteoKey } from '../../lib/openmeteo.js';
 
 const CHUNK = 40;
 const RETRY_CHUNK = 20;
@@ -32,24 +33,27 @@ export function mapOpenMeteoAqCurrent(cur) {
 
 /**
  * @param {import('../../lib/types.js').Location[]} chunk
+ * @param {NodeJS.ProcessEnv | Record<string, string | undefined>} [env]
  * @returns {string}
  */
-function buildUrl(chunk) {
+function buildUrl(chunk, env = process.env) {
   const lats = chunk.map((l) => l.lat).join(',');
   const lons = chunk.map((l) => l.lon).join(',');
-  return (
-    `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lats}&longitude=${lons}` +
-    `&current=pm2_5,pm10,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone,european_aqi,us_aqi&timezone=America%2FDenver`
+  return withOpenMeteoKey(
+    `${openMeteoBaseUrl('airQuality', env)}/v1/air-quality?latitude=${lats}&longitude=${lons}` +
+      `&current=pm2_5,pm10,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone,european_aqi,us_aqi&timezone=America%2FDenver`,
+    env,
   );
 }
 
 /**
  * @param {import('../../lib/types.js').Location[]} chunk
  * @param {Map<string, object>} bySlug
+ * @param {NodeJS.ProcessEnv | Record<string, string | undefined>} [env]
  * @returns {Promise<number>} API calls made
  */
-async function fetchChunkOnce(chunk, bySlug) {
-  const data = await fetchJson(buildUrl(chunk), { timeoutMs: 60_000, retries: 2 });
+async function fetchChunkOnce(chunk, bySlug, env = process.env) {
+  const data = await fetchJson(buildUrl(chunk, env), { timeoutMs: 60_000, retries: 2 });
   const results = Array.isArray(data) ? data : [data];
   for (let j = 0; j < chunk.length; j += 1) {
     const loc = chunk[j];
@@ -67,23 +71,37 @@ async function fetchChunkOnce(chunk, bySlug) {
  * @param {Map<string, object>} bySlug
  * @param {string[]} errors
  * @param {{ rateLimitDelayMs: number, shortBackoffMs: number }} delays
+ * @param {{ quotaExhausted: boolean }} state
+ * @param {NodeJS.ProcessEnv | Record<string, string | undefined>} [env]
  * @returns {Promise<number>} API calls made
  */
-async function fetchChunk(chunk, bySlug, errors, delays) {
+async function fetchChunk(chunk, bySlug, errors, delays, state, env = process.env) {
   try {
-    return await fetchChunkOnce(chunk, bySlug);
+    return await fetchChunkOnce(chunk, bySlug, env);
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
+    if (isExhaustedQuotaError(err)) {
+      state.quotaExhausted = true;
+      errors.push(msg);
+      console.warn('openmeteo_aq: daily/hourly quota exhausted — aborting remaining chunks');
+      return 1;
+    }
     try {
       console.warn(`openmeteo_aq: chunk failed (${msg}); immediate retry`);
-      await sleep(msg.includes('429') ? delays.rateLimitDelayMs : delays.shortBackoffMs);
-      await fetchChunkOnce(chunk, bySlug);
+      await sleep(isRateLimitError(err) ? delays.rateLimitDelayMs : delays.shortBackoffMs);
+      await fetchChunkOnce(chunk, bySlug, env);
       return 2;
     } catch (retryErr) {
       const retryMsg = retryErr instanceof Error ? retryErr.message : String(retryErr);
       errors.push(retryMsg);
-      if (retryMsg.includes('429') || msg.includes('429')) await sleep(delays.rateLimitDelayMs);
-      else await sleep(delays.shortBackoffMs);
+      if (isExhaustedQuotaError(retryErr)) {
+        state.quotaExhausted = true;
+        console.warn('openmeteo_aq: daily/hourly quota exhausted — aborting remaining chunks');
+      } else if (retryMsg.includes('429') || msg.includes('429')) {
+        await sleep(delays.rateLimitDelayMs);
+      } else {
+        await sleep(delays.shortBackoffMs);
+      }
       return 2;
     }
   }
@@ -97,8 +115,9 @@ async function fetchChunk(chunk, bySlug, errors, delays) {
  *   retryBackoffMs?: number,
  *   shortBackoffMs?: number,
  * }} [opts]
+ * @param {NodeJS.ProcessEnv | Record<string, string | undefined>} [env]
  */
-export async function fetchOpenMeteoAq(locations, opts = {}) {
+export async function fetchOpenMeteoAq(locations, opts = {}, env = process.env) {
   const delayMs = opts.delayMs ?? DELAY_MS;
   const rateLimitDelayMs = opts.rateLimitDelayMs ?? RETRY_BACKOFF_MS;
   const retryBackoffMs = opts.retryBackoffMs ?? RETRY_BACKOFF_MS;
@@ -107,21 +126,29 @@ export async function fetchOpenMeteoAq(locations, opts = {}) {
   const bySlug = new Map();
   let calls = 0;
   const errors = [];
+  /** Tracks a daily/hourly quota wall so the whole adapter stops early. */
+  const state = { quotaExhausted: false };
 
-  for (let i = 0; i < locations.length; i += CHUNK) {
+  for (let i = 0; i < locations.length && !state.quotaExhausted; i += CHUNK) {
     if (i > 0) await sleep(delayMs);
     const chunk = locations.slice(i, i + CHUNK);
-    calls += await fetchChunk(chunk, bySlug, errors, delays);
+    calls += await fetchChunk(chunk, bySlug, errors, delays, state, env);
   }
 
   const missing = locations.filter((l) => !bySlug.has(l.slug));
-  if (missing.length > 0) {
+  if (state.quotaExhausted) {
+    if (missing.length > 0) {
+      console.warn(
+        `openmeteo_aq: skipping ${missing.length} missing locations — daily/hourly quota exhausted`,
+      );
+    }
+  } else if (missing.length > 0) {
     console.warn(`openmeteo_aq: retrying ${missing.length} missing locations after backoff`);
     await sleep(retryBackoffMs);
-    for (let i = 0; i < missing.length; i += RETRY_CHUNK) {
+    for (let i = 0; i < missing.length && !state.quotaExhausted; i += RETRY_CHUNK) {
       if (i > 0) await sleep(delayMs);
       const chunk = missing.slice(i, i + RETRY_CHUNK);
-      calls += await fetchChunk(chunk, bySlug, errors, delays);
+      calls += await fetchChunk(chunk, bySlug, errors, delays, state, env);
     }
   }
 
