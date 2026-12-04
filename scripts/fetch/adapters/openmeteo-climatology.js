@@ -4,7 +4,8 @@
  * Fallback: return error/partial/skipped; orchestrator carries forward prior climatology.
  */
 
-import { fetchJson, sleep } from '../../lib/http.js';
+import { fetchJson, isExhaustedQuotaError, sleep } from '../../lib/http.js';
+import { openMeteoBaseUrl, withOpenMeteoKey } from '../../lib/openmeteo.js';
 
 /** Standard NOAA-style normals window (reanalysis, not station normals). */
 export const CLIMATOLOGY_PERIOD_START = '1991-01-01';
@@ -274,15 +275,17 @@ export function yearSlices(start, end, yearsPerSlice = 5) {
  * @param {import('../../lib/types.js').Location[]} chunk
  * @param {string} startDate
  * @param {string} endDate
+ * @param {NodeJS.ProcessEnv | Record<string, string | undefined>} [env]
  */
-function buildArchiveUrl(chunk, startDate, endDate) {
+function buildArchiveUrl(chunk, startDate, endDate, env = process.env) {
   const lats = chunk.map((l) => l.lat).join(',');
   const lons = chunk.map((l) => l.lon).join(',');
-  return (
-    `https://archive-api.open-meteo.com/v1/archive?latitude=${lats}&longitude=${lons}` +
-    `&start_date=${startDate}&end_date=${endDate}` +
-    `&daily=temperature_2m_max,temperature_2m_min,precipitation_sum` +
-    `&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FDenver`
+  return withOpenMeteoKey(
+    `${openMeteoBaseUrl('archive', env)}/v1/archive?latitude=${lats}&longitude=${lons}` +
+      `&start_date=${startDate}&end_date=${endDate}` +
+      `&daily=temperature_2m_max,temperature_2m_min,precipitation_sum` +
+      `&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FDenver`,
+    env,
   );
 }
 
@@ -370,6 +373,7 @@ export function selectEra5CellTargets(locations, maxCells) {
  *   fetchJsonFn?: typeof fetchJson,
  *   sleepFn?: typeof sleep,
  * }} [opts]
+ * @param {NodeJS.ProcessEnv | Record<string, string | undefined>} [env]
  * @returns {Promise<{
  *   status: 'ok' | 'partial' | 'error' | 'skipped',
  *   bySlug: Map<string, object>,
@@ -377,7 +381,7 @@ export function selectEra5CellTargets(locations, maxCells) {
  *   error?: string,
  * }>}
  */
-export async function fetchOpenMeteoClimatology(locations, opts = {}) {
+export async function fetchOpenMeteoClimatology(locations, opts = {}, env = process.env) {
   const maxLocs = opts.maxLocs ?? DEFAULT_MAX_LOCS_PER_RUN;
   const periodStart = opts.periodStart ?? CLIMATOLOGY_PERIOD_START;
   const periodEnd = opts.periodEnd ?? CLIMATOLOGY_PERIOD_END;
@@ -403,8 +407,10 @@ export async function fetchOpenMeteoClimatology(locations, opts = {}) {
   let calls = 0;
   /** @type {string[]} */
   const errors = [];
+  /** Daily/hourly quota wall — stop instead of backing off per slice. */
+  let quotaExhausted = false;
 
-  for (let i = 0; i < targets.length; i += CHUNK) {
+  outer: for (let i = 0; i < targets.length; i += CHUNK) {
     if (i > 0) await sleepFn(CHUNK_DELAY_MS);
     const chunk = targets.slice(i, i + CHUNK);
     console.log(
@@ -416,7 +422,7 @@ export async function fetchOpenMeteoClimatology(locations, opts = {}) {
       const { start, end } = slices[s];
       try {
         calls += 1;
-        const data = await fetchJsonFn(buildArchiveUrl(chunk, start, end), {
+        const data = await fetchJsonFn(buildArchiveUrl(chunk, start, end, env), {
           timeoutMs: 120_000,
         });
         const results = Array.isArray(data) ? data : [data];
@@ -431,13 +437,20 @@ export async function fetchOpenMeteoClimatology(locations, opts = {}) {
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
         errors.push(`${chunk.map((l) => l.slug).join(',')}/${start}…${end}: ${msg}`);
+        if (isExhaustedQuotaError(err)) {
+          quotaExhausted = true;
+          console.warn(
+            'openmeteo-climatology: daily/hourly quota exhausted — aborting remaining cells',
+          );
+          break outer;
+        }
         if (msg.includes('429')) {
           console.warn('openmeteo-climatology: 429 — backing off 65s');
           await sleepFn(RETRY_BACKOFF_MS);
           // Retry this slice once after backoff
           try {
             calls += 1;
-            const data = await fetchJsonFn(buildArchiveUrl(chunk, start, end), {
+            const data = await fetchJsonFn(buildArchiveUrl(chunk, start, end, env), {
               timeoutMs: 120_000,
             });
             const results = Array.isArray(data) ? data : [data];
@@ -453,6 +466,13 @@ export async function fetchOpenMeteoClimatology(locations, opts = {}) {
             errors.push(
               `retry ${chunk.map((l) => l.slug).join(',')}/${start}: ${err2 instanceof Error ? err2.message : String(err2)}`,
             );
+            if (isExhaustedQuotaError(err2)) {
+              quotaExhausted = true;
+              console.warn(
+                'openmeteo-climatology: daily/hourly quota exhausted — aborting remaining cells',
+              );
+              break outer;
+            }
             await sleepFn(RETRY_BACKOFF_MS);
           }
         } else {
@@ -460,6 +480,10 @@ export async function fetchOpenMeteoClimatology(locations, opts = {}) {
         }
       }
     }
+  }
+
+  if (quotaExhausted) {
+    console.warn('openmeteo-climatology: quota exhausted — publishing any partial cells');
   }
 
   /** @type {Map<string, object>} */
