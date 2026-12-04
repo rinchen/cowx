@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-03T23:27:09.393Z",
+  "generatedAt": "2026-12-04T01:24:28.564Z",
   "kp": {
-    "value": 0.67,
-    "observed": "2026-12-03T23:23:00",
+    "value": 2.33,
+    "observed": "2026-12-04T01:20:00",
     "source": "planetary"
   },
   "boulder_kp": {
-    "value": 1.4,
-    "observed": "2026-12-03T23:19:00"
+    "value": 1.6,
+    "observed": "2026-12-04T01:19:00"
   },
   "sfi": {
     "value": 127,
@@ -27,23 +27,8 @@
       "scale": 0,
       "text": "none"
     },
-    "observed": "2026-12-03T23:25:00Z",
+    "observed": "2026-12-04T01:23:00Z",
     "forecast": [
-      {
-        "date": "2026-12-03",
-        "R": {
-          "scale": null,
-          "text": null
-        },
-        "S": {
-          "scale": null,
-          "text": null
-        },
-        "G": {
-          "scale": 0,
-          "text": "none"
-        }
-      },
       {
         "date": "2026-12-04",
         "R": {
@@ -55,8 +40,8 @@
           "text": null
         },
         "G": {
-          "scale": 1,
-          "text": "minor"
+          "scale": 0,
+          "text": "none"
         }
       },
       {
@@ -73,17 +58,32 @@
           "scale": 1,
           "text": "minor"
         }
+      },
+      {
+        "date": "2026-12-06",
+        "R": {
+          "scale": null,
+          "text": null
+        },
+        "S": {
+          "scale": null,
+          "text": null
+        },
+        "G": {
+          "scale": 0,
+          "text": "none"
+        }
       }
     ]
   },
   "xray": {
-    "class": "B7.7",
-    "flux": 7.704628615101683e-7,
-    "observed": "2026-12-03T23:23:00Z"
+    "class": "B6.0",
+    "flux": 5.982859647701844e-7,
+    "observed": "2026-12-04T01:20:00Z"
   },
   "aurora_co": {
     "chance": "unlikely",
-    "detail": "Kp 0.7 — aurora unlikely at Colorado latitudes (estimate)."
+    "detail": "Kp 2.3 — aurora unlikely at Colorado latitudes (estimate)."
   },
   "hf": {
     "disclaimer": "Heuristic from SFI/Kp — not a real-time MUF product. Check SWPC / prop maps for openings.",
