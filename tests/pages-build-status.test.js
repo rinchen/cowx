@@ -541,6 +541,50 @@ describe('GitHub Pages build polling', () => {
     assert.equal(build.head_sha, fixtures.expectedSha);
   });
 
+  it('retries transient GitHub API errors instead of failing the deploy gate', async () => {
+    let calls = 0;
+    /** @type {string[]} */
+    const errors = [];
+
+    const build = await waitForPagesBuild({
+      fetchBuilds: async () => {
+        calls += 1;
+        if (calls === 1) throw new Error('GitHub API 502 GET /actions/runs: Server Error');
+        return [fixtures.built];
+      },
+      expect: fixtures.expectedSha,
+      maxAttempts: 3,
+      sleep: async () => {},
+      onAttempt: ({ error, status }) => {
+        if (status === 'api_error' && error) errors.push(error);
+      },
+    });
+
+    assert.equal(calls, 2);
+    assert.equal(build.head_sha, fixtures.expectedSha);
+    assert.equal(errors.length, 1);
+    assert.match(errors[0], /502/);
+  });
+
+  it('includes the last API error when polling never recovers', async () => {
+    await assert.rejects(
+      () =>
+        waitForPagesBuild({
+          fetchBuilds: async () => {
+            throw new Error('GitHub API 502 GET /actions/runs: Server Error');
+          },
+          expect: fixtures.expectedSha,
+          maxAttempts: 2,
+          sleep: async () => {},
+        }),
+      (err) => {
+        assert.ok(err instanceof PagesBuildWaitError);
+        assert.match(err.message, /last_api_error=.*502/);
+        return true;
+      },
+    );
+  });
+
   it('classifies a missing expected commit as pending', () => {
     assert.deepEqual(classifyPagesBuild([fixtures.unrelated], fixtures.expectedSha), {
       state: 'pending',
