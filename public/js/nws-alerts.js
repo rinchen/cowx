@@ -166,7 +166,8 @@ export function buildAlertIndex(features) {
 }
 
 /**
- * Merge county-matched alerts with geometry-contains matches (dedupe by id/event+ends).
+ * Prefer point-in-polygon matches; use county index only for alerts without geometry
+ * (avoids attaching every elevation-band segment that merely names the county).
  * @param {number} lat
  * @param {number} lon
  * @param {string} countyKey
@@ -182,15 +183,22 @@ export function alertsForLocation(lat, lon, countyKey, countyIndex, geoJson) {
     if (!byKey.has(key)) byKey.set(key, a);
   };
 
-  const county = normalizeCountyKey(countyKey);
-  for (const a of countyIndex.get(county) ?? []) add(a);
-
   const features = Array.isArray(geoJson?.features) ? geoJson.features : [];
+  /** @type {Set<string>} */
+  const idsWithGeometry = new Set();
   for (const f of features) {
     if (!f?.geometry) continue;
-    if (!pointInGeometry(lon, lat, f.geometry)) continue;
     const props = f.properties ?? f;
+    if (props?.id != null) idsWithGeometry.add(String(props.id));
+    if (!pointInGeometry(lon, lat, f.geometry)) continue;
     add(props);
+  }
+
+  const county = normalizeCountyKey(countyKey);
+  for (const a of countyIndex.get(county) ?? []) {
+    // Skip county-only hits when this alert already has a polygon — PiP decides.
+    if (a?.id != null && idsWithGeometry.has(String(a.id))) continue;
+    add(a);
   }
 
   return [...byKey.values()];
