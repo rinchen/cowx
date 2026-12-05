@@ -114,6 +114,111 @@ describe('nws geometry alerts', () => {
     assert.ok(merged.some((a) => a.id === 'a2'));
   });
 
+  it('excludes county-named elevation bands whose polygon does not contain the point', () => {
+    const farSquare = [
+      [-106.1, 40.9],
+      [-105.9, 40.9],
+      [-105.9, 41.1],
+      [-106.1, 41.1],
+      [-106.1, 40.9],
+    ];
+    const byCounty = new Map([
+      [
+        'boulder',
+        [
+          {
+            id: 'wwa-high',
+            event: 'Winter Weather Advisory',
+            ends: '2026-12-06',
+            headline: 'Winter Weather Advisory',
+            areaDesc: 'Northwest Boulder Counties Above 9000 Feet',
+          },
+          {
+            id: 'wwa-low',
+            event: 'Winter Weather Advisory',
+            ends: '2026-12-06',
+            headline: 'Winter Weather Advisory',
+            areaDesc: 'Boulder Counties Below 6000 Feet',
+          },
+        ],
+      ],
+    ]);
+    const geo = {
+      features: [
+        {
+          geometry: { type: 'Polygon', coordinates: [farSquare] },
+          properties: {
+            id: 'wwa-high',
+            event: 'Winter Weather Advisory',
+            ends: '2026-12-06',
+            headline: 'Winter Weather Advisory',
+          },
+        },
+        {
+          geometry: { type: 'Polygon', coordinates: [square] },
+          properties: {
+            id: 'wwa-low',
+            event: 'Winter Weather Advisory',
+            ends: '2026-12-06',
+            headline: 'Winter Weather Advisory',
+          },
+        },
+      ],
+    };
+    const matched = alertsForLocation(40.0, -105.0, 'boulder', byCounty, geo);
+    assert.equal(matched.length, 1);
+    assert.equal(matched[0].id, 'wwa-low');
+  });
+
+  it('keeps county alerts that have no geometry feature', () => {
+    const byCounty = new Map([
+      [
+        'boulder',
+        [
+          {
+            id: 'watch-no-geom',
+            event: 'Flood Watch',
+            ends: null,
+            headline: 'Flood Watch',
+          },
+        ],
+      ],
+    ]);
+    const geo = {
+      features: [
+        {
+          geometry: { type: 'Polygon', coordinates: [square] },
+          properties: {
+            id: 'other',
+            event: 'Wind Advisory',
+            ends: '2026-07-20',
+            headline: 'Wind',
+          },
+        },
+      ],
+    };
+    const matched = alertsForLocation(40.0, -105.0, 'boulder', byCounty, geo);
+    assert.deepEqual(matched.map((a) => a.id).sort(), ['other', 'watch-no-geom']);
+  });
+
+  it('includes a polygon hit even when the county index is empty', () => {
+    const matched = alertsForLocation(40.0, -105.0, 'boulder', new Map(), {
+      features: [
+        {
+          geometry: { type: 'Polygon', coordinates: [square] },
+          properties: {
+            id: 'pip-only',
+            event: 'Tornado Warning',
+            ends: '2026-07-20',
+            headline: 'Tornado',
+          },
+        },
+      ],
+    });
+    assert.equal(matched.length, 1);
+    assert.equal(matched[0].id, 'pip-only');
+  });
+
   it('matches Denver, CO areaDesc via normalized county key', () => {
     const byCounty = new Map();
     const summary = {
