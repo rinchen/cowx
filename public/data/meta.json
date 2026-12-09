@@ -1,116 +1,116 @@
 {
-  "generatedAt": "2026-12-09T17:39:01.067Z",
+  "generatedAt": "2026-12-09T19:52:22.117Z",
   "version": "1.2.0",
   "sources": [
     {
       "id": "openmeteo",
       "status": "ok",
-      "fetchedAt": "2026-12-09T17:29:40.456Z"
+      "fetchedAt": "2026-12-09T19:40:39.181Z"
     },
     {
       "id": "openmeteo_aq",
       "status": "ok",
-      "fetchedAt": "2026-12-09T17:35:58.076Z"
+      "fetchedAt": "2026-12-09T19:49:09.332Z"
     },
     {
       "id": "openmeteo_climatology",
       "status": "skipped",
-      "fetchedAt": "2026-12-09T17:35:58.192Z"
+      "fetchedAt": "2026-12-09T19:49:09.451Z"
     },
     {
       "id": "nws",
       "status": "ok",
-      "fetchedAt": "2026-12-09T17:36:01.971Z"
+      "fetchedAt": "2026-12-09T19:49:13.788Z"
     },
     {
       "id": "coagmet",
       "status": "ok",
-      "fetchedAt": "2026-12-09T17:36:02.344Z"
+      "fetchedAt": "2026-12-09T19:49:14.165Z"
     },
     {
       "id": "aviation",
       "status": "ok",
-      "fetchedAt": "2026-12-09T17:36:06.448Z"
+      "fetchedAt": "2026-12-09T19:49:20.279Z"
     },
     {
       "id": "airgradient",
       "status": "ok",
-      "fetchedAt": "2026-12-09T17:36:07.994Z"
+      "fetchedAt": "2026-12-09T19:49:21.826Z"
     },
     {
       "id": "airnow",
       "status": "ok",
-      "fetchedAt": "2026-12-09T17:37:27.071Z"
+      "fetchedAt": "2026-12-09T19:50:41.243Z"
     },
     {
       "id": "usgs",
       "status": "ok",
-      "fetchedAt": "2026-12-09T17:37:44.850Z"
+      "fetchedAt": "2026-12-09T19:50:48.845Z"
     },
     {
       "id": "snotel",
       "status": "ok",
-      "fetchedAt": "2026-12-09T17:37:59.772Z"
+      "fetchedAt": "2026-12-09T19:51:26.789Z"
     },
     {
       "id": "cdot",
       "status": "partial",
-      "fetchedAt": "2026-12-09T17:38:20.448Z",
+      "fetchedAt": "2026-12-09T19:51:47.462Z",
       "error": "alerts-points: HTTP 504 for https://maps.codot.gov/server/rest/services/Hosted/CoTrip_Alerts_Points_(Live)_Public_View/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n</body>\r\n</html>\r\n; alerts-polyline: HTTP 504 for https://maps.codot.gov/server/rest/services/Hosted/CoTrip_Alerts_Polyline_(Live)_Public_View/FeatureServer/0/query?where=1%3D1&ou"
     },
     {
       "id": "cotrip",
       "status": "ok",
-      "fetchedAt": "2026-12-09T17:38:39.792Z"
+      "fetchedAt": "2026-12-09T19:52:07.888Z"
     },
     {
       "id": "cwop",
       "status": "partial",
-      "fetchedAt": "2026-12-09T17:38:55.997Z"
+      "fetchedAt": "2026-12-09T19:52:17.113Z"
     },
     {
       "id": "hms",
       "status": "ok",
-      "fetchedAt": "2026-12-09T17:38:56.183Z"
+      "fetchedAt": "2026-12-09T19:52:17.419Z"
     },
     {
       "id": "spc_firewx",
       "status": "ok",
-      "fetchedAt": "2026-12-09T17:38:56.478Z"
+      "fetchedAt": "2026-12-09T19:52:17.807Z"
     },
     {
       "id": "nifc_fires",
       "status": "ok",
-      "fetchedAt": "2026-12-09T17:38:56.700Z"
+      "fetchedAt": "2026-12-09T19:52:18.060Z"
     },
     {
       "id": "burn_restrictions",
       "status": "ok",
-      "fetchedAt": "2026-12-09T17:38:57.062Z"
+      "fetchedAt": "2026-12-09T19:52:18.358Z"
     },
     {
       "id": "space_weather",
       "status": "ok",
-      "fetchedAt": "2026-12-09T17:38:57.325Z"
+      "fetchedAt": "2026-12-09T19:52:18.571Z"
     },
     {
       "id": "colo_smoke_outlook",
       "status": "ok",
-      "fetchedAt": "2026-12-09T17:38:57.579Z"
+      "fetchedAt": "2026-12-09T19:52:18.844Z"
     },
     {
       "id": "firms",
       "status": "ok",
-      "fetchedAt": "2026-12-09T17:38:57.795Z"
+      "fetchedAt": "2026-12-09T19:52:19.096Z"
     },
     {
       "id": "cbrfc",
       "status": "ok",
-      "fetchedAt": "2026-12-09T17:39:01.067Z"
+      "fetchedAt": "2026-12-09T19:52:22.117Z"
     }
   ],
   "locationCount": 338,
-  "apiCalls": 341,
+  "apiCalls": 343,
   "forecastStaleCount": 0,
   "openmeteoCoverage": 338
 }
