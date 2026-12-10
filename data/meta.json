@@ -1,117 +1,117 @@
 {
-  "generatedAt": "2026-12-10T10:12:46.393Z",
+  "generatedAt": "2026-12-10T12:30:17.292Z",
   "version": "1.2.0",
   "sources": [
     {
       "id": "openmeteo",
       "status": "ok",
-      "fetchedAt": "2026-12-10T10:03:29.248Z"
+      "fetchedAt": "2026-12-10T12:18:46.811Z"
     },
     {
       "id": "openmeteo_aq",
       "status": "ok",
-      "fetchedAt": "2026-12-10T10:09:45.869Z"
+      "fetchedAt": "2026-12-10T12:27:09.463Z"
     },
     {
       "id": "openmeteo_climatology",
       "status": "skipped",
-      "fetchedAt": "2026-12-10T10:09:46.008Z"
+      "fetchedAt": "2026-12-10T12:27:09.597Z"
     },
     {
       "id": "nws",
       "status": "ok",
-      "fetchedAt": "2026-12-10T10:09:50.664Z"
+      "fetchedAt": "2026-12-10T12:27:13.415Z"
     },
     {
       "id": "coagmet",
       "status": "ok",
-      "fetchedAt": "2026-12-10T10:09:51.273Z"
+      "fetchedAt": "2026-12-10T12:27:14.133Z"
     },
     {
       "id": "aviation",
       "status": "ok",
-      "fetchedAt": "2026-12-10T10:09:52.743Z"
+      "fetchedAt": "2026-12-10T12:27:14.566Z"
     },
     {
       "id": "airgradient",
       "status": "ok",
-      "fetchedAt": "2026-12-10T10:09:53.862Z"
+      "fetchedAt": "2026-12-10T12:27:16.124Z"
     },
     {
       "id": "airnow",
       "status": "ok",
-      "fetchedAt": "2026-12-10T10:11:13.720Z"
+      "fetchedAt": "2026-12-10T12:28:45.387Z"
     },
     {
       "id": "usgs",
       "status": "ok",
-      "fetchedAt": "2026-12-10T10:11:27.434Z"
+      "fetchedAt": "2026-12-10T12:29:06.349Z"
     },
     {
       "id": "snotel",
-      "status": "error",
-      "fetchedAt": "2026-12-10T10:11:52.917Z",
-      "error": "HTTP 500 for https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=1344:CO:SNTL,303:CO:SNTL,1030:CO:SNTL,322:CO:SNTL,1061:CO:SNTL,327:CO:SNTL,1041:CO:SNTL,335:CO:SNTL,345:CO:SNTL,1185:CO:SNTL,1161:CO:SNTL,369:CO:SNTL,938:CO:SNTL,913:CO:SNTL,378:CO:SNTL,380:CO:SNTL,387:CO:SNTL,1326:CO:SNTL,1101:CO:SNTL,1059:CO:SNTL,408:CO:SNTL,409:CO:SNTL,904:CO:SNTL,412:CO:SNTL,415:CO:SNTL,426:CO:SNTL,430:CO:SNTL,431:CO:SNTL,438:CO:SNTL,457:CO:SNTL,936:CO:SNTL,465:CO:SNTL,467:CO:SNTL,1252:CO:"
+      "status": "ok",
+      "fetchedAt": "2026-12-10T12:29:22.681Z"
     },
     {
       "id": "cdot",
       "status": "partial",
-      "fetchedAt": "2026-12-10T10:12:13.405Z",
+      "fetchedAt": "2026-12-10T12:29:43.426Z",
       "error": "alerts-points: HTTP 504 for https://maps.codot.gov/server/rest/services/Hosted/CoTrip_Alerts_Points_(Live)_Public_View/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n</body>\r\n</html>\r\n; alerts-polyline: HTTP 504 for https://maps.codot.gov/server/rest/services/Hosted/CoTrip_Alerts_Polyline_(Live)_Public_View/FeatureServer/0/query?where=1%3D1&ou"
     },
     {
       "id": "cotrip",
       "status": "ok",
-      "fetchedAt": "2026-12-10T10:12:33.172Z"
+      "fetchedAt": "2026-12-10T12:30:02.905Z"
     },
     {
       "id": "cwop",
       "status": "partial",
-      "fetchedAt": "2026-12-10T10:12:41.571Z"
+      "fetchedAt": "2026-12-10T12:30:11.711Z"
     },
     {
       "id": "hms",
-      "status": "ok",
-      "fetchedAt": "2026-12-10T10:12:41.917Z"
+      "status": "partial",
+      "fetchedAt": "2026-12-10T12:30:11.836Z",
+      "error": "no HMS polygons near Colorado"
     },
     {
       "id": "spc_firewx",
       "status": "ok",
-      "fetchedAt": "2026-12-10T10:12:42.353Z"
+      "fetchedAt": "2026-12-10T12:30:12.349Z"
     },
     {
       "id": "nifc_fires",
       "status": "ok",
-      "fetchedAt": "2026-12-10T10:12:42.493Z"
+      "fetchedAt": "2026-12-10T12:30:13.067Z"
     },
     {
       "id": "burn_restrictions",
       "status": "ok",
-      "fetchedAt": "2026-12-10T10:12:42.892Z"
+      "fetchedAt": "2026-12-10T12:30:13.483Z"
     },
     {
       "id": "space_weather",
       "status": "ok",
-      "fetchedAt": "2026-12-10T10:12:43.037Z"
+      "fetchedAt": "2026-12-10T12:30:13.583Z"
     },
     {
       "id": "colo_smoke_outlook",
       "status": "ok",
-      "fetchedAt": "2026-12-10T10:12:43.221Z"
+      "fetchedAt": "2026-12-10T12:30:13.760Z"
     },
     {
       "id": "firms",
       "status": "ok",
-      "fetchedAt": "2026-12-10T10:12:43.365Z"
+      "fetchedAt": "2026-12-10T12:30:14.113Z"
     },
     {
       "id": "cbrfc",
       "status": "ok",
-      "fetchedAt": "2026-12-10T10:12:46.392Z"
+      "fetchedAt": "2026-12-10T12:30:17.291Z"
     }
   ],
   "locationCount": 338,
-  "apiCalls": 338,
+  "apiCalls": 337,
   "forecastStaleCount": 0,
   "openmeteoCoverage": 338
 }
