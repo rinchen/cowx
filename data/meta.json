@@ -1,112 +1,111 @@
 {
-  "generatedAt": "2026-12-10T02:13:17.485Z",
+  "generatedAt": "2026-12-10T04:23:46.945Z",
   "version": "1.2.0",
   "sources": [
     {
       "id": "openmeteo",
       "status": "ok",
-      "fetchedAt": "2026-12-10T01:59:33.711Z"
+      "fetchedAt": "2026-12-10T04:14:57.082Z"
     },
     {
       "id": "openmeteo_aq",
       "status": "ok",
-      "fetchedAt": "2026-12-10T02:08:58.965Z"
+      "fetchedAt": "2026-12-10T04:21:14.614Z"
     },
     {
       "id": "openmeteo_climatology",
       "status": "skipped",
-      "fetchedAt": "2026-12-10T02:08:59.124Z"
+      "fetchedAt": "2026-12-10T04:21:14.756Z"
     },
     {
       "id": "nws",
       "status": "ok",
-      "fetchedAt": "2026-12-10T02:09:04.429Z"
+      "fetchedAt": "2026-12-10T04:21:18.081Z"
     },
     {
       "id": "coagmet",
       "status": "ok",
-      "fetchedAt": "2026-12-10T02:09:05.078Z"
+      "fetchedAt": "2026-12-10T04:21:18.501Z"
     },
     {
       "id": "aviation",
       "status": "ok",
-      "fetchedAt": "2026-12-10T02:09:05.422Z"
+      "fetchedAt": "2026-12-10T04:21:18.895Z"
     },
     {
       "id": "airgradient",
       "status": "ok",
-      "fetchedAt": "2026-12-10T02:09:06.933Z"
+      "fetchedAt": "2026-12-10T04:21:20.315Z"
     },
     {
       "id": "airnow",
-      "status": "partial",
-      "fetchedAt": "2026-12-10T02:12:01.291Z",
-      "error": "This operation was aborted (timeout) for https://www.airnowapi.org/aq/observation/current/ziplatlong/?format=application%2Fjson&latitude=39.800000000000004&longitude=-104.80000000000001&API_KEY=[redacted]"
+      "status": "ok",
+      "fetchedAt": "2026-12-10T04:22:41.989Z"
     },
     {
       "id": "usgs",
       "status": "ok",
-      "fetchedAt": "2026-12-10T02:12:08.554Z"
+      "fetchedAt": "2026-12-10T04:22:55.748Z"
     },
     {
       "id": "snotel",
       "status": "ok",
-      "fetchedAt": "2026-12-10T02:12:37.534Z"
+      "fetchedAt": "2026-12-10T04:23:13.287Z"
     },
     {
       "id": "cdot",
       "status": "ok",
-      "fetchedAt": "2026-12-10T02:12:38.684Z"
+      "fetchedAt": "2026-12-10T04:23:14.379Z"
     },
     {
       "id": "cotrip",
       "status": "ok",
-      "fetchedAt": "2026-12-10T02:13:00.021Z"
+      "fetchedAt": "2026-12-10T04:23:32.604Z"
     },
     {
       "id": "cwop",
       "status": "partial",
-      "fetchedAt": "2026-12-10T02:13:11.506Z"
+      "fetchedAt": "2026-12-10T04:23:42.182Z"
     },
     {
       "id": "hms",
       "status": "ok",
-      "fetchedAt": "2026-12-10T02:13:12.114Z"
+      "fetchedAt": "2026-12-10T04:23:42.475Z"
     },
     {
       "id": "spc_firewx",
       "status": "ok",
-      "fetchedAt": "2026-12-10T02:13:13.066Z"
+      "fetchedAt": "2026-12-10T04:23:42.762Z"
     },
     {
       "id": "nifc_fires",
       "status": "ok",
-      "fetchedAt": "2026-12-10T02:13:13.238Z"
+      "fetchedAt": "2026-12-10T04:23:42.963Z"
     },
     {
       "id": "burn_restrictions",
       "status": "ok",
-      "fetchedAt": "2026-12-10T02:13:13.630Z"
+      "fetchedAt": "2026-12-10T04:23:43.345Z"
     },
     {
       "id": "space_weather",
       "status": "ok",
-      "fetchedAt": "2026-12-10T02:13:13.781Z"
+      "fetchedAt": "2026-12-10T04:23:43.535Z"
     },
     {
       "id": "colo_smoke_outlook",
       "status": "ok",
-      "fetchedAt": "2026-12-10T02:13:14.011Z"
+      "fetchedAt": "2026-12-10T04:23:43.809Z"
     },
     {
       "id": "firms",
       "status": "ok",
-      "fetchedAt": "2026-12-10T02:13:14.392Z"
+      "fetchedAt": "2026-12-10T04:23:44.057Z"
     },
     {
       "id": "cbrfc",
       "status": "ok",
-      "fetchedAt": "2026-12-10T02:13:17.485Z"
+      "fetchedAt": "2026-12-10T04:23:46.945Z"
     }
   ],
   "locationCount": 338,
