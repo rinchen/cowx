@@ -1,112 +1,112 @@
 {
-  "generatedAt": "2026-12-11T09:44:39.942Z",
+  "generatedAt": "2026-12-11T11:55:48.793Z",
   "version": "1.2.0",
   "sources": [
     {
       "id": "openmeteo",
       "status": "ok",
-      "fetchedAt": "2026-12-11T09:33:44.261Z"
+      "fetchedAt": "2026-12-11T11:44:03.925Z"
     },
     {
       "id": "openmeteo_aq",
       "status": "ok",
-      "fetchedAt": "2026-12-11T09:42:06.968Z"
+      "fetchedAt": "2026-12-11T11:53:27.557Z"
     },
     {
       "id": "openmeteo_climatology",
       "status": "skipped",
-      "fetchedAt": "2026-12-11T09:42:07.050Z"
+      "fetchedAt": "2026-12-11T11:53:27.668Z"
     },
     {
       "id": "nws",
       "status": "ok",
-      "fetchedAt": "2026-12-11T09:42:10.412Z"
+      "fetchedAt": "2026-12-11T11:53:31.346Z"
     },
     {
       "id": "coagmet",
       "status": "ok",
-      "fetchedAt": "2026-12-11T09:42:12.009Z"
+      "fetchedAt": "2026-12-11T11:53:31.946Z"
     },
     {
       "id": "aviation",
       "status": "ok",
-      "fetchedAt": "2026-12-11T09:42:13.357Z"
+      "fetchedAt": "2026-12-11T11:53:32.272Z"
     },
     {
       "id": "airgradient",
       "status": "ok",
-      "fetchedAt": "2026-12-11T09:42:15.024Z"
+      "fetchedAt": "2026-12-11T11:53:33.392Z"
     },
     {
       "id": "airnow",
       "status": "ok",
-      "fetchedAt": "2026-12-11T09:43:42.827Z"
+      "fetchedAt": "2026-12-11T11:54:53.772Z"
     },
     {
       "id": "usgs",
       "status": "ok",
-      "fetchedAt": "2026-12-11T09:44:01.073Z"
+      "fetchedAt": "2026-12-11T11:55:06.584Z"
     },
     {
       "id": "snotel",
       "status": "error",
-      "fetchedAt": "2026-12-11T09:44:03.698Z",
-      "error": "HTTP 503 for https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations: <!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>503 Service Unavailable</title>\n</head><body>\n<h1>Service Unavailable</h1>\n<p>The server is temporarily unable to service your\nre"
+      "fetchedAt": "2026-12-11T11:55:16.848Z",
+      "error": "HTTP 504 for https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n</body>\r\n</html>\r\n"
     },
     {
       "id": "cdot",
       "status": "ok",
-      "fetchedAt": "2026-12-11T09:44:04.791Z"
+      "fetchedAt": "2026-12-11T11:55:17.173Z"
     },
     {
       "id": "cotrip",
       "status": "ok",
-      "fetchedAt": "2026-12-11T09:44:25.139Z"
+      "fetchedAt": "2026-12-11T11:55:35.727Z"
     },
     {
       "id": "cwop",
       "status": "partial",
-      "fetchedAt": "2026-12-11T09:44:34.414Z"
+      "fetchedAt": "2026-12-11T11:55:43.888Z"
     },
     {
       "id": "hms",
       "status": "ok",
-      "fetchedAt": "2026-12-11T09:44:35.001Z"
+      "fetchedAt": "2026-12-11T11:55:44.350Z"
     },
     {
       "id": "spc_firewx",
       "status": "ok",
-      "fetchedAt": "2026-12-11T09:44:35.268Z"
+      "fetchedAt": "2026-12-11T11:55:44.647Z"
     },
     {
       "id": "nifc_fires",
       "status": "ok",
-      "fetchedAt": "2026-12-11T09:44:35.581Z"
+      "fetchedAt": "2026-12-11T11:55:44.821Z"
     },
     {
       "id": "burn_restrictions",
       "status": "ok",
-      "fetchedAt": "2026-12-11T09:44:36.113Z"
+      "fetchedAt": "2026-12-11T11:55:45.160Z"
     },
     {
       "id": "space_weather",
       "status": "ok",
-      "fetchedAt": "2026-12-11T09:44:36.276Z"
+      "fetchedAt": "2026-12-11T11:55:45.339Z"
     },
     {
       "id": "colo_smoke_outlook",
       "status": "ok",
-      "fetchedAt": "2026-12-11T09:44:36.493Z"
+      "fetchedAt": "2026-12-11T11:55:45.511Z"
     },
     {
       "id": "firms",
       "status": "ok",
-      "fetchedAt": "2026-12-11T09:44:36.841Z"
+      "fetchedAt": "2026-12-11T11:55:45.616Z"
     },
     {
       "id": "cbrfc",
       "status": "ok",
-      "fetchedAt": "2026-12-11T09:44:39.942Z"
+      "fetchedAt": "2026-12-11T11:55:48.793Z"
     }
   ],
   "locationCount": 338,
