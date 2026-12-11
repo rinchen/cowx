@@ -1,116 +1,116 @@
 {
-  "generatedAt": "2026-12-11T07:30:42.076Z",
+  "generatedAt": "2026-12-11T09:44:39.942Z",
   "version": "1.2.0",
   "sources": [
     {
       "id": "openmeteo",
       "status": "ok",
-      "fetchedAt": "2026-12-11T07:18:41.950Z"
+      "fetchedAt": "2026-12-11T09:33:44.261Z"
     },
     {
       "id": "openmeteo_aq",
       "status": "ok",
-      "fetchedAt": "2026-12-11T07:28:07.590Z"
+      "fetchedAt": "2026-12-11T09:42:06.968Z"
     },
     {
       "id": "openmeteo_climatology",
       "status": "skipped",
-      "fetchedAt": "2026-12-11T07:28:07.700Z"
+      "fetchedAt": "2026-12-11T09:42:07.050Z"
     },
     {
       "id": "nws",
       "status": "ok",
-      "fetchedAt": "2026-12-11T07:28:11.520Z"
+      "fetchedAt": "2026-12-11T09:42:10.412Z"
     },
     {
       "id": "coagmet",
       "status": "ok",
-      "fetchedAt": "2026-12-11T07:28:11.901Z"
+      "fetchedAt": "2026-12-11T09:42:12.009Z"
     },
     {
       "id": "aviation",
       "status": "ok",
-      "fetchedAt": "2026-12-11T07:28:14.570Z"
+      "fetchedAt": "2026-12-11T09:42:13.357Z"
     },
     {
       "id": "airgradient",
       "status": "ok",
-      "fetchedAt": "2026-12-11T07:28:16.431Z"
+      "fetchedAt": "2026-12-11T09:42:15.024Z"
     },
     {
       "id": "airnow",
       "status": "ok",
-      "fetchedAt": "2026-12-11T07:29:44.279Z"
+      "fetchedAt": "2026-12-11T09:43:42.827Z"
     },
     {
       "id": "usgs",
       "status": "ok",
-      "fetchedAt": "2026-12-11T07:29:51.892Z"
+      "fetchedAt": "2026-12-11T09:44:01.073Z"
     },
     {
       "id": "snotel",
-      "status": "ok",
-      "fetchedAt": "2026-12-11T07:30:05.265Z"
+      "status": "error",
+      "fetchedAt": "2026-12-11T09:44:03.698Z",
+      "error": "HTTP 503 for https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations: <!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>503 Service Unavailable</title>\n</head><body>\n<h1>Service Unavailable</h1>\n<p>The server is temporarily unable to service your\nre"
     },
     {
       "id": "cdot",
-      "status": "partial",
-      "fetchedAt": "2026-12-11T07:30:07.037Z",
-      "error": "alerts-points: HTTP 500 for https://maps.codot.gov/server/rest/services/Hosted/CoTrip_Alerts_Points_(Live)_Public_View/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson: <html lang=\"en\">\r\n<head>\r\n<title>\r\nError: FATAL: remaining connection slots are reserved for non-replication superuser connections</title>\r\n<link href=\"/server/rest/static/main.css\" rel=\"stylesheet\" t; alerts-polyline: HTTP 500 for https://maps.codot.gov/server/rest/services/Hosted/CoTrip_Ale"
+      "status": "ok",
+      "fetchedAt": "2026-12-11T09:44:04.791Z"
     },
     {
       "id": "cotrip",
       "status": "ok",
-      "fetchedAt": "2026-12-11T07:30:27.537Z"
+      "fetchedAt": "2026-12-11T09:44:25.139Z"
     },
     {
       "id": "cwop",
       "status": "partial",
-      "fetchedAt": "2026-12-11T07:30:36.485Z"
+      "fetchedAt": "2026-12-11T09:44:34.414Z"
     },
     {
       "id": "hms",
       "status": "ok",
-      "fetchedAt": "2026-12-11T07:30:37.011Z"
+      "fetchedAt": "2026-12-11T09:44:35.001Z"
     },
     {
       "id": "spc_firewx",
       "status": "ok",
-      "fetchedAt": "2026-12-11T07:30:37.556Z"
+      "fetchedAt": "2026-12-11T09:44:35.268Z"
     },
     {
       "id": "nifc_fires",
       "status": "ok",
-      "fetchedAt": "2026-12-11T07:30:37.762Z"
+      "fetchedAt": "2026-12-11T09:44:35.581Z"
     },
     {
       "id": "burn_restrictions",
       "status": "ok",
-      "fetchedAt": "2026-12-11T07:30:38.156Z"
+      "fetchedAt": "2026-12-11T09:44:36.113Z"
     },
     {
       "id": "space_weather",
       "status": "ok",
-      "fetchedAt": "2026-12-11T07:30:38.308Z"
+      "fetchedAt": "2026-12-11T09:44:36.276Z"
     },
     {
       "id": "colo_smoke_outlook",
       "status": "ok",
-      "fetchedAt": "2026-12-11T07:30:38.545Z"
+      "fetchedAt": "2026-12-11T09:44:36.493Z"
     },
     {
       "id": "firms",
       "status": "ok",
-      "fetchedAt": "2026-12-11T07:30:38.923Z"
+      "fetchedAt": "2026-12-11T09:44:36.841Z"
     },
     {
       "id": "cbrfc",
       "status": "ok",
-      "fetchedAt": "2026-12-11T07:30:42.076Z"
+      "fetchedAt": "2026-12-11T09:44:39.942Z"
     }
   ],
   "locationCount": 338,
-  "apiCalls": 339,
+  "apiCalls": 340,
   "forecastStaleCount": 0,
   "openmeteoCoverage": 338
 }
