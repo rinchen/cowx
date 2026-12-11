@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-10T22:46:24.177Z",
+  "generatedAt": "2026-12-11T00:55:37.590Z",
   "kp": {
     "value": 0.67,
-    "observed": "2026-12-10T22:42:00",
+    "observed": "2026-12-11T00:51:00",
     "source": "planetary"
   },
   "boulder_kp": {
-    "value": 2.0999999,
-    "observed": "2026-12-10T22:40:00"
+    "value": 1.6,
+    "observed": "2026-12-11T00:49:00"
   },
   "sfi": {
     "value": 119,
@@ -27,23 +27,8 @@
       "scale": 0,
       "text": "none"
     },
-    "observed": "2026-12-10T22:44:00Z",
+    "observed": "2026-12-11T00:54:00Z",
     "forecast": [
-      {
-        "date": "2026-12-10",
-        "R": {
-          "scale": null,
-          "text": null
-        },
-        "S": {
-          "scale": null,
-          "text": null
-        },
-        "G": {
-          "scale": 0,
-          "text": "none"
-        }
-      },
       {
         "date": "2026-12-11",
         "R": {
@@ -73,13 +58,28 @@
           "scale": 0,
           "text": "none"
         }
+      },
+      {
+        "date": "2026-12-13",
+        "R": {
+          "scale": null,
+          "text": null
+        },
+        "S": {
+          "scale": null,
+          "text": null
+        },
+        "G": {
+          "scale": 0,
+          "text": "none"
+        }
       }
     ]
   },
   "xray": {
-    "class": "B8.2",
-    "flux": 8.230903745243268e-7,
-    "observed": "2026-12-10T22:42:00Z"
+    "class": "B5.7",
+    "flux": 5.741893005506427e-7,
+    "observed": "2026-12-11T00:52:00Z"
   },
   "aurora_co": {
     "chance": "unlikely",
