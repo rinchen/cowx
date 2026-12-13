@@ -1,112 +1,112 @@
 {
-  "generatedAt": "2026-12-13T04:58:22.959Z",
+  "generatedAt": "2026-12-13T06:35:24.562Z",
   "version": "1.2.0",
   "sources": [
     {
       "id": "openmeteo",
       "status": "ok",
-      "fetchedAt": "2026-12-13T04:53:52.331Z"
+      "fetchedAt": "2026-12-13T06:30:44.983Z"
     },
     {
       "id": "openmeteo_aq",
       "status": "ok",
-      "fetchedAt": "2026-12-13T04:55:03.322Z"
+      "fetchedAt": "2026-12-13T06:31:55.929Z"
     },
     {
       "id": "openmeteo_climatology",
       "status": "skipped",
-      "fetchedAt": "2026-12-13T04:55:03.417Z"
+      "fetchedAt": "2026-12-13T06:31:56.019Z"
     },
     {
       "id": "nws",
       "status": "ok",
-      "fetchedAt": "2026-12-13T04:55:07.570Z"
+      "fetchedAt": "2026-12-13T06:32:00.338Z"
     },
     {
       "id": "coagmet",
       "status": "ok",
-      "fetchedAt": "2026-12-13T04:55:07.866Z"
+      "fetchedAt": "2026-12-13T06:32:00.670Z"
     },
     {
       "id": "aviation",
       "status": "ok",
-      "fetchedAt": "2026-12-13T04:55:12.742Z"
+      "fetchedAt": "2026-12-13T06:32:01.460Z"
     },
     {
       "id": "airgradient",
       "status": "ok",
-      "fetchedAt": "2026-12-13T04:55:14.652Z"
+      "fetchedAt": "2026-12-13T06:32:03.378Z"
     },
     {
       "id": "airnow",
       "status": "ok",
-      "fetchedAt": "2026-12-13T04:57:14.745Z"
+      "fetchedAt": "2026-12-13T06:33:31.410Z"
     },
     {
       "id": "usgs",
-      "status": "ok",
-      "fetchedAt": "2026-12-13T04:57:22.032Z"
+      "status": "error",
+      "fetchedAt": "2026-12-13T06:34:31.857Z",
+      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) for https://waterservices.usgs.gov/nwis/iv/?format=json&stateCd=CO&parameterCd=00060,00065,00010&siteStatus=active&siteType=ST"
     },
     {
       "id": "snotel",
       "status": "ok",
-      "fetchedAt": "2026-12-13T04:57:36.571Z"
+      "fetchedAt": "2026-12-13T06:34:48.486Z"
     },
     {
       "id": "cdot",
       "status": "ok",
-      "fetchedAt": "2026-12-13T04:57:37.323Z"
+      "fetchedAt": "2026-12-13T06:34:49.169Z"
     },
     {
       "id": "cotrip",
       "status": "ok",
-      "fetchedAt": "2026-12-13T04:57:57.259Z"
+      "fetchedAt": "2026-12-13T06:35:10.747Z"
     },
     {
       "id": "cwop",
       "status": "partial",
-      "fetchedAt": "2026-12-13T04:58:06.665Z"
+      "fetchedAt": "2026-12-13T06:35:19.374Z"
     },
     {
       "id": "hms",
       "status": "ok",
-      "fetchedAt": "2026-12-13T04:58:07.179Z"
+      "fetchedAt": "2026-12-13T06:35:19.712Z"
     },
     {
       "id": "spc_firewx",
-      "status": "partial",
-      "fetchedAt": "2026-12-13T04:58:18.337Z",
-      "error": "day1_dryt: HTTP 504 for https://www.spc.noaa.gov/products/fire_wx/day1fw_dryt.nolyr.geojson: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n</body>\r\n</html>\r\n"
+      "status": "ok",
+      "fetchedAt": "2026-12-13T06:35:19.935Z"
     },
     {
       "id": "nifc_fires",
       "status": "ok",
-      "fetchedAt": "2026-12-13T04:58:18.589Z"
+      "fetchedAt": "2026-12-13T06:35:20.187Z"
     },
     {
       "id": "burn_restrictions",
       "status": "ok",
-      "fetchedAt": "2026-12-13T04:58:18.999Z"
+      "fetchedAt": "2026-12-13T06:35:20.547Z"
     },
     {
       "id": "space_weather",
       "status": "ok",
-      "fetchedAt": "2026-12-13T04:58:19.053Z"
+      "fetchedAt": "2026-12-13T06:35:20.665Z"
     },
     {
       "id": "colo_smoke_outlook",
       "status": "ok",
-      "fetchedAt": "2026-12-13T04:58:19.246Z"
+      "fetchedAt": "2026-12-13T06:35:20.842Z"
     },
     {
       "id": "firms",
       "status": "ok",
-      "fetchedAt": "2026-12-13T04:58:19.616Z"
+      "fetchedAt": "2026-12-13T06:35:21.248Z"
     },
     {
       "id": "cbrfc",
       "status": "ok",
-      "fetchedAt": "2026-12-13T04:58:22.959Z"
+      "fetchedAt": "2026-12-13T06:35:24.561Z"
     }
   ],
   "locationCount": 338,
