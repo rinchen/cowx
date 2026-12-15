@@ -1,117 +1,116 @@
 {
-  "generatedAt": "2026-12-15T12:13:33.032Z",
+  "generatedAt": "2026-12-15T14:28:25.391Z",
   "version": "1.2.0",
   "sources": [
     {
       "id": "openmeteo",
       "status": "ok",
-      "fetchedAt": "2026-12-15T12:02:33.137Z"
+      "fetchedAt": "2026-12-15T14:17:53.053Z"
     },
     {
       "id": "openmeteo_aq",
       "status": "ok",
-      "fetchedAt": "2026-12-15T12:10:05.392Z"
+      "fetchedAt": "2026-12-15T14:25:14.335Z"
     },
     {
       "id": "openmeteo_climatology",
       "status": "skipped",
-      "fetchedAt": "2026-12-15T12:10:05.506Z"
+      "fetchedAt": "2026-12-15T14:25:14.476Z"
     },
     {
       "id": "nws",
       "status": "ok",
-      "fetchedAt": "2026-12-15T12:10:15.239Z"
+      "fetchedAt": "2026-12-15T14:25:18.010Z"
     },
     {
       "id": "coagmet",
       "status": "ok",
-      "fetchedAt": "2026-12-15T12:10:15.819Z"
+      "fetchedAt": "2026-12-15T14:25:18.689Z"
     },
     {
       "id": "aviation",
       "status": "ok",
-      "fetchedAt": "2026-12-15T12:10:23.376Z"
+      "fetchedAt": "2026-12-15T14:25:24.753Z"
     },
     {
       "id": "airgradient",
       "status": "ok",
-      "fetchedAt": "2026-12-15T12:10:24.896Z"
+      "fetchedAt": "2026-12-15T14:25:26.368Z"
     },
     {
       "id": "airnow",
       "status": "ok",
-      "fetchedAt": "2026-12-15T12:11:53.892Z"
+      "fetchedAt": "2026-12-15T14:26:55.446Z"
     },
     {
       "id": "usgs",
       "status": "ok",
-      "fetchedAt": "2026-12-15T12:12:35.920Z"
+      "fetchedAt": "2026-12-15T14:27:13.472Z"
     },
     {
       "id": "snotel",
-      "status": "error",
-      "fetchedAt": "2026-12-15T12:12:56.983Z",
-      "error": "HTTP 500 for https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=1344:CO:SNTL,303:CO:SNTL,1030:CO:SNTL,322:CO:SNTL,1061:CO:SNTL,327:CO:SNTL,1041:CO:SNTL,335:CO:SNTL,345:CO:SNTL,1185:CO:SNTL,1161:CO:SNTL,369:CO:SNTL,938:CO:SNTL,913:CO:SNTL,378:CO:SNTL,380:CO:SNTL,387:CO:SNTL,1326:CO:SNTL,1101:CO:SNTL,1059:CO:SNTL,408:CO:SNTL,409:CO:SNTL,904:CO:SNTL,412:CO:SNTL,415:CO:SNTL,426:CO:SNTL,430:CO:SNTL,431:CO:SNTL,438:CO:SNTL,457:CO:SNTL,936:CO:SNTL,465:CO:SNTL,467:CO:SNTL,1252:CO:"
+      "status": "ok",
+      "fetchedAt": "2026-12-15T14:27:48.890Z"
     },
     {
       "id": "cdot",
       "status": "ok",
-      "fetchedAt": "2026-12-15T12:12:57.679Z"
+      "fetchedAt": "2026-12-15T14:27:49.735Z"
     },
     {
       "id": "cotrip",
       "status": "ok",
-      "fetchedAt": "2026-12-15T12:13:18.728Z"
+      "fetchedAt": "2026-12-15T14:28:11.172Z"
     },
     {
       "id": "cwop",
       "status": "partial",
-      "fetchedAt": "2026-12-15T12:13:27.455Z"
+      "fetchedAt": "2026-12-15T14:28:20.039Z"
     },
     {
       "id": "hms",
       "status": "partial",
-      "fetchedAt": "2026-12-15T12:13:27.603Z",
+      "fetchedAt": "2026-12-15T14:28:20.215Z",
       "error": "no HMS polygons near Colorado"
     },
     {
       "id": "spc_firewx",
       "status": "ok",
-      "fetchedAt": "2026-12-15T12:13:28.252Z"
+      "fetchedAt": "2026-12-15T14:28:20.883Z"
     },
     {
       "id": "nifc_fires",
       "status": "ok",
-      "fetchedAt": "2026-12-15T12:13:28.508Z"
+      "fetchedAt": "2026-12-15T14:28:21.073Z"
     },
     {
       "id": "burn_restrictions",
       "status": "ok",
-      "fetchedAt": "2026-12-15T12:13:29.128Z"
+      "fetchedAt": "2026-12-15T14:28:21.527Z"
     },
     {
       "id": "space_weather",
       "status": "ok",
-      "fetchedAt": "2026-12-15T12:13:29.279Z"
+      "fetchedAt": "2026-12-15T14:28:21.713Z"
     },
     {
       "id": "colo_smoke_outlook",
       "status": "ok",
-      "fetchedAt": "2026-12-15T12:13:29.485Z"
+      "fetchedAt": "2026-12-15T14:28:21.942Z"
     },
     {
       "id": "firms",
       "status": "ok",
-      "fetchedAt": "2026-12-15T12:13:29.818Z"
+      "fetchedAt": "2026-12-15T14:28:22.301Z"
     },
     {
       "id": "cbrfc",
       "status": "ok",
-      "fetchedAt": "2026-12-15T12:13:33.032Z"
+      "fetchedAt": "2026-12-15T14:28:25.391Z"
     }
   ],
   "locationCount": 338,
-  "apiCalls": 341,
+  "apiCalls": 340,
   "forecastStaleCount": 0,
   "openmeteoCoverage": 338
 }
