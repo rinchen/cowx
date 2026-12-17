@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-17T20:39:33.469Z",
+  "generatedAt": "2026-12-17T22:31:58.235Z",
   "kp": {
-    "value": 3,
-    "observed": "2026-12-17T20:35:00",
+    "value": 1.33,
+    "observed": "2026-12-17T22:27:00",
     "source": "planetary"
   },
   "boulder_kp": {
-    "value": 0.60000002,
-    "observed": "2026-12-17T20:35:00"
+    "value": 2.0999999,
+    "observed": "2026-12-17T22:26:00"
   },
   "sfi": {
-    "value": 89,
-    "observed": "2026-12-16T20:00:00",
+    "value": 86,
+    "observed": "2026-12-17T20:00:00",
     "ninety_day_mean": 109
   },
   "scales": {
@@ -27,7 +27,7 @@
       "scale": 0,
       "text": "none"
     },
-    "observed": "2026-12-17T20:38:00Z",
+    "observed": "2026-12-17T22:31:00Z",
     "forecast": [
       {
         "date": "2026-12-17",
@@ -76,25 +76,29 @@
       }
     ]
   },
-  "xray": null,
+  "xray": {
+    "class": "B1.6",
+    "flux": 1.629450565587831e-7,
+    "observed": "2026-12-17T22:28:00Z"
+  },
   "aurora_co": {
     "chance": "unlikely",
-    "detail": "Kp 3.0 — aurora unlikely at Colorado latitudes (estimate)."
+    "detail": "Kp 1.3 — aurora unlikely at Colorado latitudes (estimate)."
   },
   "hf": {
     "disclaimer": "Heuristic from SFI/Kp — not a real-time MUF product. Check SWPC / prop maps for openings.",
     "day": {
-      "80m": "poor",
-      "40m": "fair",
-      "20m": "fair",
-      "15m": "poor",
+      "80m": "fair",
+      "40m": "good",
+      "20m": "good",
+      "15m": "fair",
       "10m": "poor",
       "6m": "poor"
     },
     "night": {
-      "80m": "good",
-      "40m": "good",
-      "20m": "poor",
+      "80m": "excellent",
+      "40m": "excellent",
+      "20m": "fair",
       "15m": "poor",
       "10m": "poor",
       "6m": "poor"
