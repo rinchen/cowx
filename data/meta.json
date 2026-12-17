@@ -1,116 +1,117 @@
 {
-  "generatedAt": "2026-12-17T20:39:36.816Z",
+  "generatedAt": "2026-12-17T22:32:01.556Z",
   "version": "1.2.0",
   "sources": [
     {
       "id": "openmeteo",
-      "status": "ok",
-      "fetchedAt": "2026-12-17T20:29:31.726Z"
+      "status": "partial",
+      "fetchedAt": "2026-12-17T22:25:42.854Z",
+      "error": "HTTP 429 for https://api.open-meteo.com/v1/forecast?latitude=38.7422,38.4783,38.605,38.2189,38.1314,37.9375,37.9344,38.0228,38.1528,37.8119,38.0297,38.8697,38.5458,39.0722,38.8683,38.7997,38.7042,37.2753,37.2261,37.115&longitude=-108.0689,-107.8762,-107.9822,-108.5689,-108.2919,-107.8123,-107.8567,-107.6714,-107.7614,-107.6645,-107.3153,-106.9878,-106.9253,-107.1894,-107.592,-107.7197,-107.6103,-107.8801,-107.5981,-107.6331&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather"
     },
     {
       "id": "openmeteo_aq",
       "status": "ok",
-      "fetchedAt": "2026-12-17T20:36:49.371Z"
+      "fetchedAt": "2026-12-17T22:26:50.465Z"
     },
     {
       "id": "openmeteo_climatology",
       "status": "skipped",
-      "fetchedAt": "2026-12-17T20:36:49.511Z"
+      "fetchedAt": "2026-12-17T22:26:50.565Z"
     },
     {
       "id": "nws",
       "status": "ok",
-      "fetchedAt": "2026-12-17T20:36:54.595Z"
+      "fetchedAt": "2026-12-17T22:26:54.705Z"
     },
     {
       "id": "coagmet",
       "status": "ok",
-      "fetchedAt": "2026-12-17T20:36:55.156Z"
+      "fetchedAt": "2026-12-17T22:26:55.111Z"
     },
     {
       "id": "aviation",
       "status": "ok",
-      "fetchedAt": "2026-12-17T20:36:55.324Z"
+      "fetchedAt": "2026-12-17T22:26:55.766Z"
     },
     {
       "id": "airgradient",
       "status": "ok",
-      "fetchedAt": "2026-12-17T20:36:56.457Z"
+      "fetchedAt": "2026-12-17T22:26:56.981Z"
     },
     {
       "id": "airnow",
       "status": "ok",
-      "fetchedAt": "2026-12-17T20:38:14.582Z"
+      "fetchedAt": "2026-12-17T22:28:14.507Z"
     },
     {
       "id": "usgs",
       "status": "ok",
-      "fetchedAt": "2026-12-17T20:38:28.442Z"
+      "fetchedAt": "2026-12-17T22:28:24.121Z"
     },
     {
       "id": "snotel",
-      "status": "ok",
-      "fetchedAt": "2026-12-17T20:39:02.322Z"
+      "status": "error",
+      "fetchedAt": "2026-12-17T22:31:29.469Z",
+      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) for https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations"
     },
     {
       "id": "cdot",
       "status": "ok",
-      "fetchedAt": "2026-12-17T20:39:02.638Z"
+      "fetchedAt": "2026-12-17T22:31:29.622Z"
     },
     {
       "id": "cotrip",
       "status": "ok",
-      "fetchedAt": "2026-12-17T20:39:22.094Z"
+      "fetchedAt": "2026-12-17T22:31:46.902Z"
     },
     {
       "id": "cwop",
       "status": "partial",
-      "fetchedAt": "2026-12-17T20:39:32.291Z"
+      "fetchedAt": "2026-12-17T22:31:57.458Z"
     },
     {
       "id": "hms",
       "status": "ok",
-      "fetchedAt": "2026-12-17T20:39:32.442Z"
+      "fetchedAt": "2026-12-17T22:31:57.600Z"
     },
     {
       "id": "spc_firewx",
       "status": "ok",
-      "fetchedAt": "2026-12-17T20:39:32.777Z"
+      "fetchedAt": "2026-12-17T22:31:57.735Z"
     },
     {
       "id": "nifc_fires",
       "status": "ok",
-      "fetchedAt": "2026-12-17T20:39:32.907Z"
+      "fetchedAt": "2026-12-17T22:31:57.856Z"
     },
     {
       "id": "burn_restrictions",
       "status": "ok",
-      "fetchedAt": "2026-12-17T20:39:33.248Z"
+      "fetchedAt": "2026-12-17T22:31:58.215Z"
     },
     {
       "id": "space_weather",
-      "status": "partial",
-      "fetchedAt": "2026-12-17T20:39:33.469Z",
-      "error": "xray: Unexpected end of JSON input"
+      "status": "ok",
+      "fetchedAt": "2026-12-17T22:31:58.236Z"
     },
     {
       "id": "colo_smoke_outlook",
       "status": "ok",
-      "fetchedAt": "2026-12-17T20:39:33.614Z"
+      "fetchedAt": "2026-12-17T22:31:58.402Z"
     },
     {
       "id": "firms",
       "status": "ok",
-      "fetchedAt": "2026-12-17T20:39:33.710Z"
+      "fetchedAt": "2026-12-17T22:31:58.492Z"
     },
     {
       "id": "cbrfc",
       "status": "ok",
-      "fetchedAt": "2026-12-17T20:39:36.816Z"
+      "fetchedAt": "2026-12-17T22:32:01.556Z"
     }
   ],
   "locationCount": 338,
-  "apiCalls": 338,
+  "apiCalls": 340,
   "forecastStaleCount": 0,
   "openmeteoCoverage": 338
 }
