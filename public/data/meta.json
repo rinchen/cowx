@@ -1,116 +1,117 @@
 {
-  "generatedAt": "2026-12-19T06:04:39.604Z",
+  "generatedAt": "2026-12-19T07:47:53.185Z",
   "version": "1.2.0",
   "sources": [
     {
       "id": "openmeteo",
       "status": "ok",
-      "fetchedAt": "2026-12-19T05:52:18.956Z"
+      "fetchedAt": "2026-12-19T07:43:58.359Z"
     },
     {
       "id": "openmeteo_aq",
       "status": "ok",
-      "fetchedAt": "2026-12-19T06:00:41.184Z"
+      "fetchedAt": "2026-12-19T07:45:09.086Z"
     },
     {
       "id": "openmeteo_climatology",
       "status": "skipped",
-      "fetchedAt": "2026-12-19T06:00:41.320Z"
+      "fetchedAt": "2026-12-19T07:45:09.178Z"
     },
     {
       "id": "nws",
       "status": "ok",
-      "fetchedAt": "2026-12-19T06:01:45.427Z"
+      "fetchedAt": "2026-12-19T07:45:13.310Z"
     },
     {
       "id": "coagmet",
       "status": "ok",
-      "fetchedAt": "2026-12-19T06:01:46.094Z"
+      "fetchedAt": "2026-12-19T07:45:13.596Z"
     },
     {
       "id": "aviation",
       "status": "ok",
-      "fetchedAt": "2026-12-19T06:01:53.048Z"
+      "fetchedAt": "2026-12-19T07:45:19.668Z"
     },
     {
       "id": "airgradient",
       "status": "ok",
-      "fetchedAt": "2026-12-19T06:01:54.540Z"
+      "fetchedAt": "2026-12-19T07:45:21.573Z"
     },
     {
       "id": "airnow",
       "status": "ok",
-      "fetchedAt": "2026-12-19T06:03:21.526Z"
+      "fetchedAt": "2026-12-19T07:46:47.839Z"
     },
     {
       "id": "usgs",
-      "status": "ok",
-      "fetchedAt": "2026-12-19T06:03:32.345Z"
+      "status": "error",
+      "fetchedAt": "2026-12-19T07:46:52.483Z",
+      "error": "fetch failed (ECONNRESET) for https://waterservices.usgs.gov/nwis/iv/?format=json&stateCd=CO&parameterCd=00060,00065,00010&siteStatus=active&siteType=ST"
     },
     {
       "id": "snotel",
       "status": "ok",
-      "fetchedAt": "2026-12-19T06:04:07.747Z"
+      "fetchedAt": "2026-12-19T07:47:20.742Z"
     },
     {
       "id": "cdot",
       "status": "ok",
-      "fetchedAt": "2026-12-19T06:04:08.464Z"
+      "fetchedAt": "2026-12-19T07:47:21.413Z"
     },
     {
       "id": "cotrip",
       "status": "ok",
-      "fetchedAt": "2026-12-19T06:04:25.531Z"
+      "fetchedAt": "2026-12-19T07:47:38.563Z"
     },
     {
       "id": "cwop",
       "status": "partial",
-      "fetchedAt": "2026-12-19T06:04:33.847Z"
+      "fetchedAt": "2026-12-19T07:47:47.377Z"
     },
     {
       "id": "hms",
       "status": "partial",
-      "fetchedAt": "2026-12-19T06:04:34.299Z",
+      "fetchedAt": "2026-12-19T07:47:47.546Z",
       "error": "no HMS polygons near Colorado"
     },
     {
       "id": "spc_firewx",
       "status": "ok",
-      "fetchedAt": "2026-12-19T06:04:34.925Z"
+      "fetchedAt": "2026-12-19T07:47:48.395Z"
     },
     {
       "id": "nifc_fires",
       "status": "ok",
-      "fetchedAt": "2026-12-19T06:04:35.107Z"
+      "fetchedAt": "2026-12-19T07:47:48.638Z"
     },
     {
       "id": "burn_restrictions",
       "status": "ok",
-      "fetchedAt": "2026-12-19T06:04:35.530Z"
+      "fetchedAt": "2026-12-19T07:47:49.006Z"
     },
     {
       "id": "space_weather",
       "status": "ok",
-      "fetchedAt": "2026-12-19T06:04:35.680Z"
+      "fetchedAt": "2026-12-19T07:47:49.152Z"
     },
     {
       "id": "colo_smoke_outlook",
       "status": "ok",
-      "fetchedAt": "2026-12-19T06:04:35.877Z"
+      "fetchedAt": "2026-12-19T07:47:49.318Z"
     },
     {
       "id": "firms",
       "status": "ok",
-      "fetchedAt": "2026-12-19T06:04:36.191Z"
+      "fetchedAt": "2026-12-19T07:47:49.814Z"
     },
     {
       "id": "cbrfc",
       "status": "ok",
-      "fetchedAt": "2026-12-19T06:04:39.604Z"
+      "fetchedAt": "2026-12-19T07:47:53.185Z"
     }
   ],
   "locationCount": 338,
-  "apiCalls": 340,
+  "apiCalls": 362,
   "forecastStaleCount": 0,
   "openmeteoCoverage": 338
 }
