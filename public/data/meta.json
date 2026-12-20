@@ -1,119 +1,118 @@
 {
-  "generatedAt": "2026-12-20T03:57:30.406Z",
+  "generatedAt": "2026-12-20T06:00:50.428Z",
   "version": "1.2.0",
   "sources": [
     {
       "id": "openmeteo",
       "status": "ok",
-      "fetchedAt": "2026-12-20T03:14:19.236Z"
+      "fetchedAt": "2026-12-20T05:47:05.880Z"
     },
     {
       "id": "openmeteo_aq",
       "status": "ok",
-      "fetchedAt": "2026-12-20T03:21:38.854Z"
+      "fetchedAt": "2026-12-20T05:48:13.534Z"
     },
     {
       "id": "openmeteo_climatology",
-      "status": "partial",
-      "fetchedAt": "2026-12-20T03:55:15.062Z",
-      "error": "oak-creek/2011-01-01…2020-12-31: fetch failed (UND_ERR_CONNECT_TIMEOUT) for https://archive-api.open-meteo.com/v1/archive?latitude=40.25&longitude=-107&start_date=2011-01-01&end_date=2020-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FDenver; eagle/1991-01-01…2000-12-31: fetch failed (UND_ERR_CONNECT_TIMEOUT) for https://archive-api.open-meteo.com/v1/archive?latitude=39.75&longitude=-106.75&start_date=199"
+      "status": "ok",
+      "fetchedAt": "2026-12-20T05:58:12.906Z"
     },
     {
       "id": "nws",
       "status": "ok",
-      "fetchedAt": "2026-12-20T03:55:19.680Z"
+      "fetchedAt": "2026-12-20T05:58:16.706Z"
     },
     {
       "id": "coagmet",
       "status": "error",
-      "fetchedAt": "2026-12-20T03:55:19.862Z",
+      "fetchedAt": "2026-12-20T05:58:16.814Z",
       "error": "fetch failed (CERT_HAS_EXPIRED) for https://coagmet.colostate.edu/data/metadata.json"
     },
     {
       "id": "aviation",
       "status": "ok",
-      "fetchedAt": "2026-12-20T03:55:20.030Z"
+      "fetchedAt": "2026-12-20T05:58:17.041Z"
     },
     {
       "id": "airgradient",
       "status": "ok",
-      "fetchedAt": "2026-12-20T03:55:21.197Z"
+      "fetchedAt": "2026-12-20T05:58:18.278Z"
     },
     {
       "id": "airnow",
       "status": "ok",
-      "fetchedAt": "2026-12-20T03:56:39.455Z"
+      "fetchedAt": "2026-12-20T05:59:37.526Z"
     },
     {
       "id": "usgs",
-      "status": "error",
-      "fetchedAt": "2026-12-20T03:56:44.010Z",
-      "error": "fetch failed (ECONNRESET) for https://waterservices.usgs.gov/nwis/iv/?format=json&stateCd=CO&parameterCd=00060,00065,00010&siteStatus=active&siteType=ST"
+      "status": "ok",
+      "fetchedAt": "2026-12-20T05:59:51.160Z"
     },
     {
       "id": "snotel",
       "status": "ok",
-      "fetchedAt": "2026-12-20T03:56:57.700Z"
+      "fetchedAt": "2026-12-20T06:00:16.030Z"
     },
     {
       "id": "cdot",
       "status": "ok",
-      "fetchedAt": "2026-12-20T03:56:59.939Z"
+      "fetchedAt": "2026-12-20T06:00:16.571Z"
     },
     {
       "id": "cotrip",
       "status": "ok",
-      "fetchedAt": "2026-12-20T03:57:16.289Z"
+      "fetchedAt": "2026-12-20T06:00:33.102Z"
     },
     {
       "id": "cwop",
       "status": "partial",
-      "fetchedAt": "2026-12-20T03:57:25.849Z"
+      "fetchedAt": "2026-12-20T06:00:40.624Z"
     },
     {
       "id": "hms",
       "status": "partial",
-      "fetchedAt": "2026-12-20T03:57:26.034Z",
+      "fetchedAt": "2026-12-20T06:00:40.844Z",
       "error": "no HMS polygons near Colorado"
     },
     {
       "id": "spc_firewx",
       "status": "ok",
-      "fetchedAt": "2026-12-20T03:57:26.271Z"
+      "fetchedAt": "2026-12-20T06:00:40.986Z"
     },
     {
       "id": "nifc_fires",
       "status": "ok",
-      "fetchedAt": "2026-12-20T03:57:26.441Z"
+      "fetchedAt": "2026-12-20T06:00:41.091Z"
     },
     {
       "id": "burn_restrictions",
       "status": "ok",
-      "fetchedAt": "2026-12-20T03:57:26.753Z"
+      "fetchedAt": "2026-12-20T06:00:41.397Z"
     },
     {
       "id": "space_weather",
       "status": "ok",
-      "fetchedAt": "2026-12-20T03:57:27.009Z"
+      "fetchedAt": "2026-12-20T06:00:41.517Z"
     },
     {
       "id": "colo_smoke_outlook",
       "status": "ok",
-      "fetchedAt": "2026-12-20T03:57:27.142Z"
+      "fetchedAt": "2026-12-20T06:00:41.638Z"
     },
     {
       "id": "firms",
-      "status": "ok",
-      "fetchedAt": "2026-12-20T03:57:27.261Z"
+      "status": "error",
+      "fetchedAt": "2026-12-20T06:00:46.420Z",
+      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) for https://firms.modaps.eosdis.nasa.gov/api/area/csv/[redacted]/VIIRS_SNPP_NRT/-109.2,36.9,-102,41.1/1"
     },
     {
       "id": "cbrfc",
       "status": "ok",
-      "fetchedAt": "2026-12-20T03:57:30.406Z"
+      "fetchedAt": "2026-12-20T06:00:50.428Z"
     }
   ],
   "locationCount": 338,
-  "apiCalls": 416,
+  "apiCalls": 423,
   "forecastStaleCount": 0,
   "openmeteoCoverage": 338
 }
