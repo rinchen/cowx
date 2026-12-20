@@ -1,120 +1,120 @@
 {
-  "generatedAt": "2026-12-20T18:53:48.900Z",
+  "generatedAt": "2026-12-20T21:34:16.101Z",
   "version": "1.2.0",
   "sources": [
     {
       "id": "openmeteo",
       "status": "ok",
-      "fetchedAt": "2026-12-20T18:10:44.502Z"
+      "fetchedAt": "2026-12-20T20:49:47.162Z"
     },
     {
       "id": "openmeteo_aq",
       "status": "ok",
-      "fetchedAt": "2026-12-20T18:18:05.128Z"
+      "fetchedAt": "2026-12-20T20:57:07.663Z"
     },
     {
       "id": "openmeteo_climatology",
       "status": "partial",
-      "fetchedAt": "2026-12-20T18:51:27.945Z",
-      "error": "antonito/2011-01-01…2020-12-31: fetch failed (UND_ERR_CONNECT_TIMEOUT) for https://archive-api.open-meteo.com/v1/archive?latitude=37&longitude=-106&start_date=2011-01-01&end_date=2020-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FDenver; la-jara/1991-01-01…2000-12-31: fetch failed (UND_ERR_CONNECT_TIMEOUT) for https://archive-api.open-meteo.com/v1/archive?latitude=37.25&longitude=-106&start_date=1991-01-"
+      "fetchedAt": "2026-12-20T21:27:27.245Z",
+      "error": "limon/2011-01-01…2020-12-31: fetch failed (UND_ERR_CONNECT_TIMEOUT) for https://archive-api.open-meteo.com/v1/archive?latitude=39.25&longitude=-103.75&start_date=2011-01-01&end_date=2020-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FDenver; genoa/1991-01-01…2000-12-31: fetch failed (UND_ERR_CONNECT_TIMEOUT) for https://archive-api.open-meteo.com/v1/archive?latitude=39.25&longitude=-103.5&start_date=1991-"
     },
     {
       "id": "nws",
       "status": "ok",
-      "fetchedAt": "2026-12-20T18:51:32.566Z"
+      "fetchedAt": "2026-12-20T21:27:31.132Z"
     },
     {
       "id": "coagmet",
       "status": "error",
-      "fetchedAt": "2026-12-20T18:51:32.718Z",
+      "fetchedAt": "2026-12-20T21:27:31.359Z",
       "error": "fetch failed (CERT_HAS_EXPIRED) for https://coagmet.colostate.edu/data/metadata.json"
     },
     {
       "id": "aviation",
       "status": "ok",
-      "fetchedAt": "2026-12-20T18:51:33.623Z"
+      "fetchedAt": "2026-12-20T21:27:39.743Z"
     },
     {
       "id": "airgradient",
       "status": "ok",
-      "fetchedAt": "2026-12-20T18:51:34.916Z"
+      "fetchedAt": "2026-12-20T21:27:41.125Z"
     },
     {
       "id": "airnow",
       "status": "ok",
-      "fetchedAt": "2026-12-20T18:52:54.683Z"
+      "fetchedAt": "2026-12-20T21:29:02.408Z"
     },
     {
       "id": "usgs",
-      "status": "error",
-      "fetchedAt": "2026-12-20T18:52:59.258Z",
-      "error": "fetch failed (ECONNRESET) for https://waterservices.usgs.gov/nwis/iv/?format=json&stateCd=CO&parameterCd=00060,00065,00010&siteStatus=active&siteType=ST"
+      "status": "ok",
+      "fetchedAt": "2026-12-20T21:29:09.930Z"
     },
     {
       "id": "snotel",
-      "status": "ok",
-      "fetchedAt": "2026-12-20T18:53:18.807Z"
+      "status": "error",
+      "fetchedAt": "2026-12-20T21:33:43.936Z",
+      "error": "This operation was aborted (timeout) for https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations"
     },
     {
       "id": "cdot",
       "status": "ok",
-      "fetchedAt": "2026-12-20T18:53:19.326Z"
+      "fetchedAt": "2026-12-20T21:33:45.054Z"
     },
     {
       "id": "cotrip",
       "status": "ok",
-      "fetchedAt": "2026-12-20T18:53:35.331Z"
+      "fetchedAt": "2026-12-20T21:34:01.835Z"
     },
     {
       "id": "cwop",
       "status": "partial",
-      "fetchedAt": "2026-12-20T18:53:43.808Z"
+      "fetchedAt": "2026-12-20T21:34:10.666Z"
     },
     {
       "id": "hms",
       "status": "partial",
-      "fetchedAt": "2026-12-20T18:53:44.232Z",
+      "fetchedAt": "2026-12-20T21:34:10.952Z",
       "error": "no HMS polygons near Colorado"
     },
     {
       "id": "spc_firewx",
       "status": "ok",
-      "fetchedAt": "2026-12-20T18:53:44.530Z"
+      "fetchedAt": "2026-12-20T21:34:11.495Z"
     },
     {
       "id": "nifc_fires",
       "status": "ok",
-      "fetchedAt": "2026-12-20T18:53:44.706Z"
+      "fetchedAt": "2026-12-20T21:34:11.679Z"
     },
     {
       "id": "burn_restrictions",
       "status": "ok",
-      "fetchedAt": "2026-12-20T18:53:45.038Z"
+      "fetchedAt": "2026-12-20T21:34:12.118Z"
     },
     {
       "id": "space_weather",
       "status": "partial",
-      "fetchedAt": "2026-12-20T18:53:45.169Z",
-      "error": "xray: Unexpected non-whitespace character after JSON at position 162601 (line 1 column 162602)"
+      "fetchedAt": "2026-12-20T21:34:12.333Z",
+      "error": "xray: Expected ',' or '}' after property value in JSON at position 163253 (line 1 column 163254)"
     },
     {
       "id": "colo_smoke_outlook",
       "status": "ok",
-      "fetchedAt": "2026-12-20T18:53:45.304Z"
+      "fetchedAt": "2026-12-20T21:34:12.567Z"
     },
     {
       "id": "firms",
       "status": "ok",
-      "fetchedAt": "2026-12-20T18:53:45.698Z"
+      "fetchedAt": "2026-12-20T21:34:12.798Z"
     },
     {
       "id": "cbrfc",
       "status": "ok",
-      "fetchedAt": "2026-12-20T18:53:48.900Z"
+      "fetchedAt": "2026-12-20T21:34:16.101Z"
     }
   ],
   "locationCount": 338,
-  "apiCalls": 432,
+  "apiCalls": 431,
   "forecastStaleCount": 0,
   "openmeteoCoverage": 338
 }
