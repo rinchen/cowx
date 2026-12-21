@@ -1,120 +1,118 @@
 {
-  "generatedAt": "2026-12-20T21:34:16.101Z",
+  "generatedAt": "2026-12-21T00:46:21.125Z",
   "version": "1.2.0",
   "sources": [
     {
       "id": "openmeteo",
       "status": "ok",
-      "fetchedAt": "2026-12-20T20:49:47.162Z"
+      "fetchedAt": "2026-12-20T23:51:08.339Z"
     },
     {
       "id": "openmeteo_aq",
       "status": "ok",
-      "fetchedAt": "2026-12-20T20:57:07.663Z"
+      "fetchedAt": "2026-12-21T00:00:33.622Z"
     },
     {
       "id": "openmeteo_climatology",
       "status": "partial",
-      "fetchedAt": "2026-12-20T21:27:27.245Z",
-      "error": "limon/2011-01-01…2020-12-31: fetch failed (UND_ERR_CONNECT_TIMEOUT) for https://archive-api.open-meteo.com/v1/archive?latitude=39.25&longitude=-103.75&start_date=2011-01-01&end_date=2020-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FDenver; genoa/1991-01-01…2000-12-31: fetch failed (UND_ERR_CONNECT_TIMEOUT) for https://archive-api.open-meteo.com/v1/archive?latitude=39.25&longitude=-103.5&start_date=1991-"
+      "fetchedAt": "2026-12-21T00:40:41.582Z",
+      "error": "glendevey/2011-01-01…2020-12-31: fetch failed (UND_ERR_CONNECT_TIMEOUT) for https://archive-api.open-meteo.com/v1/archive?latitude=40.75&longitude=-105.75&start_date=2011-01-01&end_date=2020-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FDenver; allenspark/1991-01-01…2000-12-31: fetch failed (UND_ERR_CONNECT_TIMEOUT) for https://archive-api.open-meteo.com/v1/archive?latitude=40.25&longitude=-105.5&start_d"
     },
     {
       "id": "nws",
       "status": "ok",
-      "fetchedAt": "2026-12-20T21:27:31.132Z"
+      "fetchedAt": "2026-12-21T00:40:46.384Z"
     },
     {
       "id": "coagmet",
       "status": "error",
-      "fetchedAt": "2026-12-20T21:27:31.359Z",
+      "fetchedAt": "2026-12-21T00:40:46.749Z",
       "error": "fetch failed (CERT_HAS_EXPIRED) for https://coagmet.colostate.edu/data/metadata.json"
     },
     {
       "id": "aviation",
       "status": "ok",
-      "fetchedAt": "2026-12-20T21:27:39.743Z"
+      "fetchedAt": "2026-12-21T00:40:49.499Z"
     },
     {
       "id": "airgradient",
       "status": "ok",
-      "fetchedAt": "2026-12-20T21:27:41.125Z"
+      "fetchedAt": "2026-12-21T00:40:50.962Z"
     },
     {
       "id": "airnow",
       "status": "ok",
-      "fetchedAt": "2026-12-20T21:29:02.408Z"
+      "fetchedAt": "2026-12-21T00:42:19.399Z"
     },
     {
       "id": "usgs",
       "status": "ok",
-      "fetchedAt": "2026-12-20T21:29:09.930Z"
+      "fetchedAt": "2026-12-21T00:42:38.667Z"
     },
     {
       "id": "snotel",
-      "status": "error",
-      "fetchedAt": "2026-12-20T21:33:43.936Z",
-      "error": "This operation was aborted (timeout) for https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations"
+      "status": "ok",
+      "fetchedAt": "2026-12-21T00:45:47.068Z"
     },
     {
       "id": "cdot",
       "status": "ok",
-      "fetchedAt": "2026-12-20T21:33:45.054Z"
+      "fetchedAt": "2026-12-21T00:45:47.782Z"
     },
     {
       "id": "cotrip",
       "status": "ok",
-      "fetchedAt": "2026-12-20T21:34:01.835Z"
+      "fetchedAt": "2026-12-21T00:46:04.757Z"
     },
     {
       "id": "cwop",
       "status": "partial",
-      "fetchedAt": "2026-12-20T21:34:10.666Z"
+      "fetchedAt": "2026-12-21T00:46:15.147Z"
     },
     {
       "id": "hms",
       "status": "partial",
-      "fetchedAt": "2026-12-20T21:34:10.952Z",
+      "fetchedAt": "2026-12-21T00:46:15.437Z",
       "error": "no HMS polygons near Colorado"
     },
     {
       "id": "spc_firewx",
       "status": "ok",
-      "fetchedAt": "2026-12-20T21:34:11.495Z"
+      "fetchedAt": "2026-12-21T00:46:16.244Z"
     },
     {
       "id": "nifc_fires",
       "status": "ok",
-      "fetchedAt": "2026-12-20T21:34:11.679Z"
+      "fetchedAt": "2026-12-21T00:46:16.537Z"
     },
     {
       "id": "burn_restrictions",
       "status": "ok",
-      "fetchedAt": "2026-12-20T21:34:12.118Z"
+      "fetchedAt": "2026-12-21T00:46:16.945Z"
     },
     {
       "id": "space_weather",
-      "status": "partial",
-      "fetchedAt": "2026-12-20T21:34:12.333Z",
-      "error": "xray: Expected ',' or '}' after property value in JSON at position 163253 (line 1 column 163254)"
+      "status": "ok",
+      "fetchedAt": "2026-12-21T00:46:17.115Z"
     },
     {
       "id": "colo_smoke_outlook",
       "status": "ok",
-      "fetchedAt": "2026-12-20T21:34:12.567Z"
+      "fetchedAt": "2026-12-21T00:46:17.333Z"
     },
     {
       "id": "firms",
       "status": "ok",
-      "fetchedAt": "2026-12-20T21:34:12.798Z"
+      "fetchedAt": "2026-12-21T00:46:17.742Z"
     },
     {
       "id": "cbrfc",
       "status": "ok",
-      "fetchedAt": "2026-12-20T21:34:16.101Z"
+      "fetchedAt": "2026-12-21T00:46:21.125Z"
     }
   ],
   "locationCount": 338,
-  "apiCalls": 431,
+  "apiCalls": 433,
   "forecastStaleCount": 0,
   "openmeteoCoverage": 338
 }
