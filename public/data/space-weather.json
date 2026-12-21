@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-21T21:52:21.867Z",
+  "generatedAt": "2026-12-21T23:15:56.613Z",
   "kp": {
-    "value": 0.67,
-    "observed": "2026-12-21T21:48:00",
+    "value": 0.33,
+    "observed": "2026-12-21T23:11:00",
     "source": "planetary"
   },
   "boulder_kp": {
-    "value": 0.60000002,
-    "observed": "2026-12-21T21:47:00"
+    "value": 0.80000001,
+    "observed": "2026-12-21T23:10:00"
   },
   "sfi": {
     "value": 84,
@@ -27,7 +27,7 @@
       "scale": 0,
       "text": "none"
     },
-    "observed": "2026-12-21T21:50:00Z",
+    "observed": "2026-12-21T23:15:00Z",
     "forecast": [
       {
         "date": "2026-12-21",
@@ -77,13 +77,13 @@
     ]
   },
   "xray": {
-    "class": "B2.6",
-    "flux": 2.5921346491486474e-7,
-    "observed": "2026-12-21T21:48:00Z"
+    "class": "B1.7",
+    "flux": 1.7439049315726152e-7,
+    "observed": "2026-12-21T23:12:00Z"
   },
   "aurora_co": {
     "chance": "unlikely",
-    "detail": "Kp 0.7 — aurora unlikely at Colorado latitudes (estimate)."
+    "detail": "Kp 0.3 — aurora unlikely at Colorado latitudes (estimate)."
   },
   "hf": {
     "disclaimer": "Heuristic from SFI/Kp — not a real-time MUF product. Check SWPC / prop maps for openings.",
