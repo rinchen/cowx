@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-20T21:34:12.333Z",
+  "generatedAt": "2026-12-21T00:46:17.115Z",
   "kp": {
     "value": 1,
-    "observed": "2026-12-20T21:29:00",
+    "observed": "2026-12-21T00:41:00",
     "source": "planetary"
   },
   "boulder_kp": {
-    "value": 1.6,
-    "observed": "2026-12-20T21:28:00"
+    "value": 1,
+    "observed": "2026-12-21T00:40:00"
   },
   "sfi": {
     "value": 82,
@@ -27,23 +27,8 @@
       "scale": 0,
       "text": "none"
     },
-    "observed": "2026-12-20T21:33:00Z",
+    "observed": "2026-12-21T00:45:00Z",
     "forecast": [
-      {
-        "date": "2026-12-20",
-        "R": {
-          "scale": null,
-          "text": null
-        },
-        "S": {
-          "scale": null,
-          "text": null
-        },
-        "G": {
-          "scale": 1,
-          "text": "minor"
-        }
-      },
       {
         "date": "2026-12-21",
         "R": {
@@ -73,10 +58,29 @@
           "scale": 0,
           "text": "none"
         }
+      },
+      {
+        "date": "2026-12-23",
+        "R": {
+          "scale": null,
+          "text": null
+        },
+        "S": {
+          "scale": null,
+          "text": null
+        },
+        "G": {
+          "scale": 0,
+          "text": "none"
+        }
       }
     ]
   },
-  "xray": null,
+  "xray": {
+    "class": "A9.9",
+    "flux": 9.976905346320564e-8,
+    "observed": "2026-12-21T00:43:00Z"
+  },
   "aurora_co": {
     "chance": "unlikely",
     "detail": "Kp 1.0 — aurora unlikely at Colorado latitudes (estimate)."
