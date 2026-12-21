@@ -1,118 +1,117 @@
 {
-  "generatedAt": "2026-12-21T10:13:12.344Z",
+  "generatedAt": "2026-12-21T11:54:21.185Z",
   "version": "1.2.0",
   "sources": [
     {
       "id": "openmeteo",
       "status": "ok",
-      "fetchedAt": "2026-12-21T10:00:15.162Z"
+      "fetchedAt": "2026-12-21T11:50:31.412Z"
     },
     {
       "id": "openmeteo_aq",
       "status": "ok",
-      "fetchedAt": "2026-12-21T10:06:32.791Z"
+      "fetchedAt": "2026-12-21T11:51:42.048Z"
     },
     {
       "id": "openmeteo_climatology",
-      "status": "partial",
-      "fetchedAt": "2026-12-21T10:10:48.590Z",
-      "error": "villa-grove/2011-01-01…2020-12-31: fetch failed (UND_ERR_CONNECT_TIMEOUT) for https://archive-api.open-meteo.com/v1/archive?latitude=38.25&longitude=-106&start_date=2011-01-01&end_date=2020-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FDenver; mosca/2001-01-01…2010-12-31: fetch failed (UND_ERR_CONNECT_TIMEOUT) for https://archive-api.open-meteo.com/v1/archive?latitude=37.75&longitude=-105.75&start_date=2"
+      "status": "skipped",
+      "fetchedAt": "2026-12-21T11:51:42.148Z"
     },
     {
       "id": "nws",
       "status": "ok",
-      "fetchedAt": "2026-12-21T10:10:53.004Z"
+      "fetchedAt": "2026-12-21T11:51:46.457Z"
     },
     {
       "id": "coagmet",
       "status": "error",
-      "fetchedAt": "2026-12-21T10:10:53.213Z",
+      "fetchedAt": "2026-12-21T11:51:46.582Z",
       "error": "fetch failed (CERT_HAS_EXPIRED) for https://coagmet.colostate.edu/data/metadata.json"
     },
     {
       "id": "aviation",
       "status": "ok",
-      "fetchedAt": "2026-12-21T10:10:53.520Z"
+      "fetchedAt": "2026-12-21T11:51:47.156Z"
     },
     {
       "id": "airgradient",
       "status": "ok",
-      "fetchedAt": "2026-12-21T10:10:55.042Z"
+      "fetchedAt": "2026-12-21T11:51:49.429Z"
     },
     {
       "id": "airnow",
       "status": "ok",
-      "fetchedAt": "2026-12-21T10:12:14.905Z"
+      "fetchedAt": "2026-12-21T11:53:15.628Z"
     },
     {
       "id": "usgs",
       "status": "ok",
-      "fetchedAt": "2026-12-21T10:12:22.415Z"
+      "fetchedAt": "2026-12-21T11:53:34.594Z"
     },
     {
       "id": "snotel",
       "status": "ok",
-      "fetchedAt": "2026-12-21T10:12:36.192Z"
+      "fetchedAt": "2026-12-21T11:53:47.853Z"
     },
     {
       "id": "cdot",
       "status": "ok",
-      "fetchedAt": "2026-12-21T10:12:39.841Z"
+      "fetchedAt": "2026-12-21T11:53:48.532Z"
     },
     {
       "id": "cotrip",
       "status": "ok",
-      "fetchedAt": "2026-12-21T10:12:56.900Z"
+      "fetchedAt": "2026-12-21T11:54:05.467Z"
     },
     {
       "id": "cwop",
       "status": "partial",
-      "fetchedAt": "2026-12-21T10:13:05.281Z"
+      "fetchedAt": "2026-12-21T11:54:14.574Z"
     },
     {
       "id": "hms",
       "status": "partial",
-      "fetchedAt": "2026-12-21T10:13:05.504Z",
+      "fetchedAt": "2026-12-21T11:54:14.886Z",
       "error": "no HMS polygons near Colorado"
     },
     {
       "id": "spc_firewx",
       "status": "ok",
-      "fetchedAt": "2026-12-21T10:13:05.850Z"
+      "fetchedAt": "2026-12-21T11:54:15.523Z"
     },
     {
       "id": "nifc_fires",
       "status": "ok",
-      "fetchedAt": "2026-12-21T10:13:06.099Z"
+      "fetchedAt": "2026-12-21T11:54:15.734Z"
     },
     {
       "id": "burn_restrictions",
       "status": "ok",
-      "fetchedAt": "2026-12-21T10:13:06.468Z"
+      "fetchedAt": "2026-12-21T11:54:16.285Z"
     },
     {
       "id": "space_weather",
       "status": "ok",
-      "fetchedAt": "2026-12-21T10:13:06.674Z"
+      "fetchedAt": "2026-12-21T11:54:16.382Z"
     },
     {
       "id": "colo_smoke_outlook",
       "status": "ok",
-      "fetchedAt": "2026-12-21T10:13:06.947Z"
+      "fetchedAt": "2026-12-21T11:54:16.571Z"
     },
     {
       "id": "firms",
       "status": "ok",
-      "fetchedAt": "2026-12-21T10:13:07.176Z"
+      "fetchedAt": "2026-12-21T11:54:16.960Z"
     },
     {
       "id": "cbrfc",
       "status": "ok",
-      "fetchedAt": "2026-12-21T10:13:12.344Z"
+      "fetchedAt": "2026-12-21T11:54:21.185Z"
     }
   ],
   "locationCount": 338,
-  "apiCalls": 395,
+  "apiCalls": 391,
   "forecastStaleCount": 0,
   "openmeteoCoverage": 338
 }
