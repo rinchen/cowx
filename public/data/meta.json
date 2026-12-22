@@ -1,117 +1,117 @@
 {
-  "generatedAt": "2026-12-22T01:08:53.158Z",
+  "generatedAt": "2026-12-22T03:19:07.633Z",
   "version": "1.2.0",
   "sources": [
     {
       "id": "openmeteo",
       "status": "ok",
-      "fetchedAt": "2026-12-22T01:01:50.957Z"
+      "fetchedAt": "2026-12-22T02:58:21.134Z"
     },
     {
       "id": "openmeteo_aq",
       "status": "ok",
-      "fetchedAt": "2026-12-22T01:03:01.793Z"
+      "fetchedAt": "2026-12-22T03:05:41.855Z"
     },
     {
       "id": "openmeteo_climatology",
       "status": "skipped",
-      "fetchedAt": "2026-12-22T01:03:01.884Z"
+      "fetchedAt": "2026-12-22T03:05:41.975Z"
     },
     {
       "id": "nws",
       "status": "ok",
-      "fetchedAt": "2026-12-22T01:03:29.055Z"
+      "fetchedAt": "2026-12-22T03:05:45.633Z"
     },
     {
       "id": "coagmet",
       "status": "ok",
-      "fetchedAt": "2026-12-22T01:03:29.411Z"
+      "fetchedAt": "2026-12-22T03:05:46.111Z"
     },
     {
       "id": "aviation",
       "status": "ok",
-      "fetchedAt": "2026-12-22T01:03:37.939Z"
+      "fetchedAt": "2026-12-22T03:05:48.070Z"
     },
     {
       "id": "airgradient",
       "status": "ok",
-      "fetchedAt": "2026-12-22T01:03:39.940Z"
+      "fetchedAt": "2026-12-22T03:05:49.406Z"
     },
     {
       "id": "airnow",
-      "status": "ok",
-      "fetchedAt": "2026-12-22T01:05:06.739Z"
+      "status": "partial",
+      "fetchedAt": "2026-12-22T03:17:47.927Z",
+      "error": "HTTP 504 for https://www.airnowapi.org/aq/observation/current/ziplatlong/?format=application%2Fjson&latitude=39.800000000000004&longitude=-105&API_KEY=[redacted] <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n</body>\r\n</html>\r\n; HTTP 504 for https://www.airnowapi.org/aq/observation/current/ziplatlong/?format=application%2Fjson&latitude=39.800000000000004&longitude=-104.80000000000001&API_KEY=[redacted] <html>\r\n<head><title>504 Ga"
     },
     {
       "id": "usgs",
       "status": "ok",
-      "fetchedAt": "2026-12-22T01:05:14.484Z"
+      "fetchedAt": "2026-12-22T03:17:55.419Z"
     },
     {
       "id": "snotel",
-      "status": "error",
-      "fetchedAt": "2026-12-22T01:08:19.822Z",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) for https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations"
+      "status": "ok",
+      "fetchedAt": "2026-12-22T03:18:12.407Z"
     },
     {
       "id": "cdot",
       "status": "ok",
-      "fetchedAt": "2026-12-22T01:08:20.893Z"
+      "fetchedAt": "2026-12-22T03:18:15.662Z"
     },
     {
       "id": "cotrip",
       "status": "ok",
-      "fetchedAt": "2026-12-22T01:08:36.696Z"
+      "fetchedAt": "2026-12-22T03:18:31.523Z"
     },
     {
       "id": "cwop",
       "status": "partial",
-      "fetchedAt": "2026-12-22T01:08:47.681Z"
+      "fetchedAt": "2026-12-22T03:18:40.149Z"
     },
     {
       "id": "hms",
       "status": "partial",
-      "fetchedAt": "2026-12-22T01:08:48.500Z",
+      "fetchedAt": "2026-12-22T03:18:40.748Z",
       "error": "no HMS polygons near Colorado"
     },
     {
       "id": "spc_firewx",
       "status": "ok",
-      "fetchedAt": "2026-12-22T01:08:48.729Z"
+      "fetchedAt": "2026-12-22T03:18:41.410Z"
     },
     {
       "id": "nifc_fires",
       "status": "ok",
-      "fetchedAt": "2026-12-22T01:08:48.937Z"
+      "fetchedAt": "2026-12-22T03:18:41.644Z"
     },
     {
       "id": "burn_restrictions",
       "status": "ok",
-      "fetchedAt": "2026-12-22T01:08:49.405Z"
+      "fetchedAt": "2026-12-22T03:18:42.049Z"
     },
     {
       "id": "space_weather",
       "status": "ok",
-      "fetchedAt": "2026-12-22T01:08:49.503Z"
+      "fetchedAt": "2026-12-22T03:18:42.364Z"
     },
     {
       "id": "colo_smoke_outlook",
       "status": "ok",
-      "fetchedAt": "2026-12-22T01:08:49.682Z"
+      "fetchedAt": "2026-12-22T03:18:42.564Z"
     },
     {
       "id": "firms",
       "status": "ok",
-      "fetchedAt": "2026-12-22T01:08:50.066Z"
+      "fetchedAt": "2026-12-22T03:18:42.900Z"
     },
     {
       "id": "cbrfc",
       "status": "ok",
-      "fetchedAt": "2026-12-22T01:08:53.158Z"
+      "fetchedAt": "2026-12-22T03:19:07.632Z"
     }
   ],
   "locationCount": 338,
-  "apiCalls": 376,
+  "apiCalls": 362,
   "forecastStaleCount": 0,
   "openmeteoCoverage": 338
 }
