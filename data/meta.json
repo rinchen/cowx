@@ -1,118 +1,117 @@
 {
-  "generatedAt": "2026-12-22T18:05:48.910Z",
+  "generatedAt": "2026-12-22T20:16:20.437Z",
   "version": "1.2.0",
   "sources": [
     {
       "id": "openmeteo",
       "status": "ok",
-      "fetchedAt": "2026-12-22T17:59:01.212Z"
+      "fetchedAt": "2026-12-22T20:03:42.089Z"
     },
     {
       "id": "openmeteo_aq",
       "status": "ok",
-      "fetchedAt": "2026-12-22T18:00:12.130Z"
+      "fetchedAt": "2026-12-22T20:13:07.991Z"
     },
     {
       "id": "openmeteo_climatology",
       "status": "skipped",
-      "fetchedAt": "2026-12-22T18:00:12.226Z"
+      "fetchedAt": "2026-12-22T20:13:08.126Z"
     },
     {
       "id": "nws",
-      "status": "partial",
-      "fetchedAt": "2026-12-22T18:02:08.860Z",
-      "error": "HTTP 500 for https://api.weather.gov/alerts/active?area=CO: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"robots\" content=\"noindex,nofollow,noarchive\" />\n    <title>An Error Occurred: Internal Server Error</title>\n    <li"
+      "status": "ok",
+      "fetchedAt": "2026-12-22T20:13:12.316Z"
     },
     {
       "id": "coagmet",
       "status": "ok",
-      "fetchedAt": "2026-12-22T18:02:09.208Z"
+      "fetchedAt": "2026-12-22T20:13:12.892Z"
     },
     {
       "id": "aviation",
-      "status": "ok",
-      "fetchedAt": "2026-12-22T18:02:32.645Z"
+      "status": "error",
+      "fetchedAt": "2026-12-22T20:13:33.003Z",
+      "error": "METAR HTTP 504"
     },
     {
       "id": "airgradient",
       "status": "ok",
-      "fetchedAt": "2026-12-22T18:02:34.552Z"
+      "fetchedAt": "2026-12-22T20:13:34.784Z"
     },
     {
       "id": "airnow",
       "status": "ok",
-      "fetchedAt": "2026-12-22T18:04:00.210Z"
+      "fetchedAt": "2026-12-22T20:15:06.379Z"
     },
     {
       "id": "usgs",
       "status": "ok",
-      "fetchedAt": "2026-12-22T18:04:29.982Z"
+      "fetchedAt": "2026-12-22T20:15:30.687Z"
     },
     {
       "id": "snotel",
       "status": "ok",
-      "fetchedAt": "2026-12-22T18:05:11.111Z"
+      "fetchedAt": "2026-12-22T20:15:48.972Z"
     },
     {
       "id": "cdot",
       "status": "ok",
-      "fetchedAt": "2026-12-22T18:05:11.641Z"
+      "fetchedAt": "2026-12-22T20:15:49.819Z"
     },
     {
       "id": "cotrip",
       "status": "ok",
-      "fetchedAt": "2026-12-22T18:05:28.012Z"
+      "fetchedAt": "2026-12-22T20:16:06.083Z"
     },
     {
       "id": "cwop",
       "status": "partial",
-      "fetchedAt": "2026-12-22T18:05:37.654Z"
+      "fetchedAt": "2026-12-22T20:16:15.059Z"
     },
     {
       "id": "hms",
       "status": "partial",
-      "fetchedAt": "2026-12-22T18:05:37.776Z",
+      "fetchedAt": "2026-12-22T20:16:15.485Z",
       "error": "no HMS polygons near Colorado"
     },
     {
       "id": "spc_firewx",
       "status": "ok",
-      "fetchedAt": "2026-12-22T18:05:38.522Z"
+      "fetchedAt": "2026-12-22T20:16:16.061Z"
     },
     {
       "id": "nifc_fires",
       "status": "ok",
-      "fetchedAt": "2026-12-22T18:05:38.738Z"
+      "fetchedAt": "2026-12-22T20:16:16.231Z"
     },
     {
       "id": "burn_restrictions",
       "status": "ok",
-      "fetchedAt": "2026-12-22T18:05:39.149Z"
+      "fetchedAt": "2026-12-22T20:16:16.620Z"
     },
     {
       "id": "space_weather",
       "status": "ok",
-      "fetchedAt": "2026-12-22T18:05:39.204Z"
+      "fetchedAt": "2026-12-22T20:16:16.738Z"
     },
     {
       "id": "colo_smoke_outlook",
       "status": "ok",
-      "fetchedAt": "2026-12-22T18:05:39.389Z"
+      "fetchedAt": "2026-12-22T20:16:16.946Z"
     },
     {
       "id": "firms",
-      "status": "error",
-      "fetchedAt": "2026-12-22T18:05:44.150Z",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) for https://firms.modaps.eosdis.nasa.gov/api/area/csv/[redacted]/VIIRS_SNPP_NRT/-109.2,36.9,-102,41.1/1"
+      "status": "ok",
+      "fetchedAt": "2026-12-22T20:16:17.340Z"
     },
     {
       "id": "cbrfc",
       "status": "ok",
-      "fetchedAt": "2026-12-22T18:05:48.910Z"
+      "fetchedAt": "2026-12-22T20:16:20.437Z"
     }
   ],
   "locationCount": 338,
-  "apiCalls": 338,
+  "apiCalls": 373,
   "forecastStaleCount": 0,
   "openmeteoCoverage": 338
 }
