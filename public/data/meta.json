@@ -1,113 +1,112 @@
 {
-  "generatedAt": "2026-12-23T20:03:58.416Z",
+  "generatedAt": "2026-12-23T22:19:29.936Z",
   "version": "1.2.0",
   "sources": [
     {
       "id": "openmeteo",
       "status": "ok",
-      "fetchedAt": "2026-12-23T19:51:32.198Z"
+      "fetchedAt": "2026-12-23T22:08:13.018Z"
     },
     {
       "id": "openmeteo_aq",
       "status": "ok",
-      "fetchedAt": "2026-12-23T20:00:57.075Z"
+      "fetchedAt": "2026-12-23T22:16:34.569Z"
     },
     {
       "id": "openmeteo_climatology",
       "status": "skipped",
-      "fetchedAt": "2026-12-23T20:00:57.198Z"
+      "fetchedAt": "2026-12-23T22:16:34.686Z"
     },
     {
       "id": "nws",
       "status": "ok",
-      "fetchedAt": "2026-12-23T20:01:27.602Z"
+      "fetchedAt": "2026-12-23T22:16:38.920Z"
     },
     {
       "id": "coagmet",
       "status": "ok",
-      "fetchedAt": "2026-12-23T20:01:28.007Z"
+      "fetchedAt": "2026-12-23T22:16:39.353Z"
     },
     {
       "id": "aviation",
       "status": "ok",
-      "fetchedAt": "2026-12-23T20:01:36.100Z"
+      "fetchedAt": "2026-12-23T22:16:59.711Z"
     },
     {
       "id": "airgradient",
       "status": "ok",
-      "fetchedAt": "2026-12-23T20:01:37.471Z"
+      "fetchedAt": "2026-12-23T22:17:01.139Z"
     },
     {
       "id": "airnow",
-      "status": "partial",
-      "fetchedAt": "2026-12-23T20:02:59.022Z",
-      "error": "HTTP 429 for https://www.airnowapi.org/aq/observation/current/ziplatlong/?format=application%2Fjson&latitude=38.400000000000006&longitude=-107.80000000000001&API_KEY=[redacted] {\"WebServiceError\":[{\"Message\":\"Web service request limit exceeded.  See web service documentation at www.airnowapi.org for details.\"}]}; HTTP 429 for https://www.airnowapi.org/aq/observation/current/ziplatlong/?format=application%2Fjson&latitude=38.6&longitude=-108&API_KEY=[redacted] {\"WebServiceError\":[{\"Message\":\"Web s"
+      "status": "ok",
+      "fetchedAt": "2026-12-23T22:18:22.502Z"
     },
     {
       "id": "usgs",
       "status": "ok",
-      "fetchedAt": "2026-12-23T20:03:14.895Z"
+      "fetchedAt": "2026-12-23T22:18:45.817Z"
     },
     {
       "id": "snotel",
       "status": "ok",
-      "fetchedAt": "2026-12-23T20:03:28.368Z"
+      "fetchedAt": "2026-12-23T22:18:58.685Z"
     },
     {
       "id": "cdot",
       "status": "ok",
-      "fetchedAt": "2026-12-23T20:03:29.236Z"
+      "fetchedAt": "2026-12-23T22:19:00.546Z"
     },
     {
       "id": "cotrip",
       "status": "ok",
-      "fetchedAt": "2026-12-23T20:03:44.542Z"
+      "fetchedAt": "2026-12-23T22:19:15.994Z"
     },
     {
       "id": "cwop",
       "status": "partial",
-      "fetchedAt": "2026-12-23T20:03:53.636Z"
+      "fetchedAt": "2026-12-23T22:19:25.176Z"
     },
     {
       "id": "hms",
       "status": "partial",
-      "fetchedAt": "2026-12-23T20:03:53.810Z",
+      "fetchedAt": "2026-12-23T22:19:25.404Z",
       "error": "no HMS polygons near Colorado"
     },
     {
       "id": "spc_firewx",
       "status": "ok",
-      "fetchedAt": "2026-12-23T20:03:54.166Z"
+      "fetchedAt": "2026-12-23T22:19:25.701Z"
     },
     {
       "id": "nifc_fires",
       "status": "ok",
-      "fetchedAt": "2026-12-23T20:03:54.345Z"
+      "fetchedAt": "2026-12-23T22:19:25.914Z"
     },
     {
       "id": "burn_restrictions",
       "status": "ok",
-      "fetchedAt": "2026-12-23T20:03:54.709Z"
+      "fetchedAt": "2026-12-23T22:19:26.243Z"
     },
     {
       "id": "space_weather",
       "status": "ok",
-      "fetchedAt": "2026-12-23T20:03:54.911Z"
+      "fetchedAt": "2026-12-23T22:19:26.456Z"
     },
     {
       "id": "colo_smoke_outlook",
       "status": "ok",
-      "fetchedAt": "2026-12-23T20:03:55.115Z"
+      "fetchedAt": "2026-12-23T22:19:26.705Z"
     },
     {
       "id": "firms",
       "status": "ok",
-      "fetchedAt": "2026-12-23T20:03:55.330Z"
+      "fetchedAt": "2026-12-23T22:19:26.956Z"
     },
     {
       "id": "cbrfc",
       "status": "ok",
-      "fetchedAt": "2026-12-23T20:03:58.416Z"
+      "fetchedAt": "2026-12-23T22:19:29.936Z"
     }
   ],
   "locationCount": 338,
