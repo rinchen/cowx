@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-23T22:19:26.456Z",
+  "generatedAt": "2026-12-24T00:34:43.765Z",
   "kp": {
-    "value": 1,
-    "observed": "2026-12-23T22:14:00",
+    "value": 3,
+    "observed": "2026-12-24T00:29:00",
     "source": "planetary"
   },
   "boulder_kp": {
-    "value": 2.3,
-    "observed": "2026-12-23T22:13:00"
+    "value": 2.8,
+    "observed": "2026-12-24T00:29:00"
   },
   "sfi": {
     "value": 88,
@@ -27,23 +27,8 @@
       "scale": 0,
       "text": "none"
     },
-    "observed": "2026-12-23T22:18:00Z",
+    "observed": "2026-12-24T00:33:00Z",
     "forecast": [
-      {
-        "date": "2026-12-23",
-        "R": {
-          "scale": null,
-          "text": null
-        },
-        "S": {
-          "scale": null,
-          "text": null
-        },
-        "G": {
-          "scale": 1,
-          "text": "minor"
-        }
-      },
       {
         "date": "2026-12-24",
         "R": {
@@ -73,32 +58,47 @@
           "scale": 0,
           "text": "none"
         }
+      },
+      {
+        "date": "2026-12-26",
+        "R": {
+          "scale": null,
+          "text": null
+        },
+        "S": {
+          "scale": null,
+          "text": null
+        },
+        "G": {
+          "scale": 0,
+          "text": "none"
+        }
       }
     ]
   },
   "xray": {
-    "class": "B2.2",
-    "flux": 2.1916767423135752e-7,
-    "observed": "2026-12-23T22:15:00Z"
+    "class": "B2.1",
+    "flux": 2.114816197718028e-7,
+    "observed": "2026-12-24T00:30:00Z"
   },
   "aurora_co": {
     "chance": "unlikely",
-    "detail": "Kp 1.0 — aurora unlikely at Colorado latitudes (estimate)."
+    "detail": "Kp 3.0 — aurora unlikely at Colorado latitudes (estimate)."
   },
   "hf": {
     "disclaimer": "Heuristic from SFI/Kp — not a real-time MUF product. Check SWPC / prop maps for openings.",
     "day": {
-      "80m": "fair",
-      "40m": "good",
-      "20m": "good",
-      "15m": "fair",
+      "80m": "poor",
+      "40m": "fair",
+      "20m": "fair",
+      "15m": "poor",
       "10m": "poor",
       "6m": "poor"
     },
     "night": {
-      "80m": "excellent",
-      "40m": "excellent",
-      "20m": "fair",
+      "80m": "good",
+      "40m": "good",
+      "20m": "poor",
       "15m": "poor",
       "10m": "poor",
       "6m": "poor"
