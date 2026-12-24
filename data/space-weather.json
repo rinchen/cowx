@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-24T19:28:32.840Z",
+  "generatedAt": "2026-12-24T21:29:01.999Z",
   "kp": {
-    "value": 5,
-    "observed": "2026-12-24T19:25:00",
+    "value": 2.33,
+    "observed": "2026-12-24T21:25:00",
     "source": "planetary"
   },
   "boulder_kp": {
-    "value": 5.3600001,
-    "observed": "2026-12-24T19:23:00"
+    "value": 1.8,
+    "observed": "2026-12-24T21:23:00"
   },
   "sfi": {
-    "value": 88,
-    "observed": "2026-12-23T20:00:00",
-    "ninety_day_mean": 108
+    "value": 92,
+    "observed": "2026-12-24T20:00:00",
+    "ninety_day_mean": 107
   },
   "scales": {
     "R": {
@@ -24,10 +24,10 @@
       "text": "none"
     },
     "G": {
-      "scale": 1,
-      "text": "minor"
+      "scale": 0,
+      "text": "none"
     },
-    "observed": "2026-12-24T19:26:00Z",
+    "observed": "2026-12-24T21:27:00Z",
     "forecast": [
       {
         "date": "2026-12-24",
@@ -40,8 +40,8 @@
           "text": null
         },
         "G": {
-          "scale": 1,
-          "text": "minor"
+          "scale": 0,
+          "text": "none"
         }
       },
       {
@@ -77,30 +77,30 @@
     ]
   },
   "xray": {
-    "class": "B5.0",
-    "flux": 4.998522058485833e-7,
-    "observed": "2026-12-24T19:25:00Z"
+    "class": "B4.2",
+    "flux": 4.185172315374075e-7,
+    "observed": "2026-12-24T21:26:00Z"
   },
   "aurora_co": {
-    "chance": "possible",
-    "detail": "Kp 5.0 — aurora possible on northern Colorado horizon (estimate)."
+    "chance": "unlikely",
+    "detail": "Kp 2.3 — aurora unlikely at Colorado latitudes (estimate)."
   },
   "hf": {
     "disclaimer": "Heuristic from SFI/Kp — not a real-time MUF product. Check SWPC / prop maps for openings.",
     "day": {
-      "80m": "poor",
-      "40m": "poor",
-      "20m": "poor",
-      "15m": "poor",
-      "10m": "poor",
+      "80m": "fair",
+      "40m": "good",
+      "20m": "good",
+      "15m": "good",
+      "10m": "fair",
       "6m": "poor"
     },
     "night": {
-      "80m": "fair",
-      "40m": "fair",
-      "20m": "poor",
-      "15m": "poor",
-      "10m": "poor",
+      "80m": "excellent",
+      "40m": "excellent",
+      "20m": "fair",
+      "15m": "fair",
+      "10m": "fair",
       "6m": "poor"
     }
   },
