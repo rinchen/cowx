@@ -1,117 +1,116 @@
 {
-  "generatedAt": "2026-12-29T18:03:07.174Z",
+  "generatedAt": "2026-12-29T20:08:16.102Z",
   "version": "1.2.0",
   "sources": [
     {
       "id": "openmeteo",
       "status": "ok",
-      "fetchedAt": "2026-12-29T17:53:34.724Z"
+      "fetchedAt": "2026-12-29T19:56:16.888Z"
     },
     {
       "id": "openmeteo_aq",
       "status": "ok",
-      "fetchedAt": "2026-12-29T17:59:52.330Z"
+      "fetchedAt": "2026-12-29T20:05:40.465Z"
     },
     {
       "id": "openmeteo_climatology",
       "status": "skipped",
-      "fetchedAt": "2026-12-29T17:59:52.438Z"
+      "fetchedAt": "2026-12-29T20:05:40.612Z"
     },
     {
       "id": "nws",
       "status": "ok",
-      "fetchedAt": "2026-12-29T17:59:58.124Z"
+      "fetchedAt": "2026-12-29T20:05:46.948Z"
     },
     {
       "id": "coagmet",
       "status": "ok",
-      "fetchedAt": "2026-12-29T17:59:58.683Z"
+      "fetchedAt": "2026-12-29T20:05:47.501Z"
     },
     {
       "id": "aviation",
       "status": "ok",
-      "fetchedAt": "2026-12-29T17:59:59.026Z"
+      "fetchedAt": "2026-12-29T20:06:02.838Z"
     },
     {
       "id": "airgradient",
       "status": "ok",
-      "fetchedAt": "2026-12-29T18:00:00.398Z"
+      "fetchedAt": "2026-12-29T20:06:04.009Z"
     },
     {
       "id": "airnow",
       "status": "ok",
-      "fetchedAt": "2026-12-29T18:01:26.735Z"
+      "fetchedAt": "2026-12-29T20:07:21.528Z"
     },
     {
       "id": "usgs",
       "status": "ok",
-      "fetchedAt": "2026-12-29T18:02:22.889Z"
+      "fetchedAt": "2026-12-29T20:07:35.198Z"
     },
     {
       "id": "snotel",
       "status": "ok",
-      "fetchedAt": "2026-12-29T18:02:35.670Z"
+      "fetchedAt": "2026-12-29T20:07:46.810Z"
     },
     {
       "id": "cdot",
       "status": "ok",
-      "fetchedAt": "2026-12-29T18:02:39.711Z"
+      "fetchedAt": "2026-12-29T20:07:47.460Z"
     },
     {
       "id": "cotrip",
       "status": "ok",
-      "fetchedAt": "2026-12-29T18:02:54.527Z"
+      "fetchedAt": "2026-12-29T20:08:03.269Z"
     },
     {
       "id": "cwop",
       "status": "partial",
-      "fetchedAt": "2026-12-29T18:03:01.910Z"
+      "fetchedAt": "2026-12-29T20:08:11.825Z"
     },
     {
       "id": "hms",
       "status": "partial",
-      "fetchedAt": "2026-12-29T18:03:02.149Z",
+      "fetchedAt": "2026-12-29T20:08:11.988Z",
       "error": "no HMS polygons near Colorado"
     },
     {
       "id": "spc_firewx",
       "status": "ok",
-      "fetchedAt": "2026-12-29T18:03:02.528Z"
+      "fetchedAt": "2026-12-29T20:08:12.144Z"
     },
     {
       "id": "nifc_fires",
-      "status": "error",
-      "fetchedAt": "2026-12-29T18:03:02.800Z",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) for https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Incident_Locations_Current/FeatureServer/0/query?where=POOState%3D%27US-CO%27&outFields=IncidentName,POOState,PercentContained,InitialLatitude,InitialLongitude,IncidentSize,FireDiscoveryDateTime,IrwinID&returnGeometry=true&outSR=4326&f=geojson"
+      "status": "ok",
+      "fetchedAt": "2026-12-29T20:08:12.319Z"
     },
     {
       "id": "burn_restrictions",
       "status": "ok",
-      "fetchedAt": "2026-12-29T18:03:03.177Z"
+      "fetchedAt": "2026-12-29T20:08:12.605Z"
     },
     {
       "id": "space_weather",
       "status": "ok",
-      "fetchedAt": "2026-12-29T18:03:03.358Z"
+      "fetchedAt": "2026-12-29T20:08:12.800Z"
     },
     {
       "id": "colo_smoke_outlook",
       "status": "ok",
-      "fetchedAt": "2026-12-29T18:03:03.561Z"
+      "fetchedAt": "2026-12-29T20:08:12.949Z"
     },
     {
       "id": "firms",
       "status": "ok",
-      "fetchedAt": "2026-12-29T18:03:03.838Z"
+      "fetchedAt": "2026-12-29T20:08:13.108Z"
     },
     {
       "id": "cbrfc",
       "status": "ok",
-      "fetchedAt": "2026-12-29T18:03:07.174Z"
+      "fetchedAt": "2026-12-29T20:08:16.102Z"
     }
   ],
   "locationCount": 338,
-  "apiCalls": 335,
+  "apiCalls": 336,
   "forecastStaleCount": 0,
   "openmeteoCoverage": 338
 }
