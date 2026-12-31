@@ -1,113 +1,112 @@
 {
-  "generatedAt": "2026-12-31T02:13:17.017Z",
+  "generatedAt": "2026-12-31T04:24:12.355Z",
   "version": "1.2.0",
   "sources": [
     {
       "id": "openmeteo",
       "status": "ok",
-      "fetchedAt": "2026-12-31T01:54:33.587Z"
+      "fetchedAt": "2026-12-31T04:13:24.110Z"
     },
     {
       "id": "openmeteo_aq",
       "status": "ok",
-      "fetchedAt": "2026-12-31T02:01:52.777Z"
+      "fetchedAt": "2026-12-31T04:21:45.529Z"
     },
     {
       "id": "openmeteo_climatology",
       "status": "skipped",
-      "fetchedAt": "2026-12-31T02:01:52.870Z"
+      "fetchedAt": "2026-12-31T04:21:45.632Z"
     },
     {
       "id": "nws",
       "status": "ok",
-      "fetchedAt": "2026-12-31T02:02:18.778Z"
+      "fetchedAt": "2026-12-31T04:21:51.359Z"
     },
     {
       "id": "coagmet",
       "status": "ok",
-      "fetchedAt": "2026-12-31T02:02:19.328Z"
+      "fetchedAt": "2026-12-31T04:21:51.802Z"
     },
     {
       "id": "aviation",
       "status": "ok",
-      "fetchedAt": "2026-12-31T02:02:22.913Z"
+      "fetchedAt": "2026-12-31T04:21:53.316Z"
     },
     {
       "id": "airgradient",
       "status": "ok",
-      "fetchedAt": "2026-12-31T02:02:24.564Z"
+      "fetchedAt": "2026-12-31T04:21:54.734Z"
     },
     {
       "id": "airnow",
-      "status": "partial",
-      "fetchedAt": "2026-12-31T02:12:06.291Z",
-      "error": "This operation was aborted (timeout) for https://www.airnowapi.org/aq/observation/current/ziplatlong/?format=application%2Fjson&latitude=40.2&longitude=-105.4&API_KEY=[redacted] This operation was aborted (timeout) for https://www.airnowapi.org/aq/observation/current/ziplatlong/?format=application%2Fjson&latitude=39.6&longitude=-105.80000000000001&API_KEY=[redacted] This operation was aborted (timeout) for https://www.airnowapi.org/aq/observation/current/ziplatlong/?format=application%2Fjson&lat"
+      "status": "ok",
+      "fetchedAt": "2026-12-31T04:23:14.618Z"
     },
     {
       "id": "usgs",
       "status": "ok",
-      "fetchedAt": "2026-12-31T02:12:24.431Z"
+      "fetchedAt": "2026-12-31T04:23:24.533Z"
     },
     {
       "id": "snotel",
       "status": "ok",
-      "fetchedAt": "2026-12-31T02:12:38.557Z"
+      "fetchedAt": "2026-12-31T04:23:40.610Z"
     },
     {
       "id": "cdot",
       "status": "ok",
-      "fetchedAt": "2026-12-31T02:12:43.856Z"
+      "fetchedAt": "2026-12-31T04:23:41.240Z"
     },
     {
       "id": "cotrip",
       "status": "ok",
-      "fetchedAt": "2026-12-31T02:13:00.954Z"
+      "fetchedAt": "2026-12-31T04:23:57.773Z"
     },
     {
       "id": "cwop",
       "status": "partial",
-      "fetchedAt": "2026-12-31T02:13:10.810Z"
+      "fetchedAt": "2026-12-31T04:24:07.104Z"
     },
     {
       "id": "hms",
       "status": "partial",
-      "fetchedAt": "2026-12-31T02:13:11.606Z",
+      "fetchedAt": "2026-12-31T04:24:07.534Z",
       "error": "no HMS polygons near Colorado"
     },
     {
       "id": "spc_firewx",
       "status": "ok",
-      "fetchedAt": "2026-12-31T02:13:12.250Z"
+      "fetchedAt": "2026-12-31T04:24:07.946Z"
     },
     {
       "id": "nifc_fires",
       "status": "ok",
-      "fetchedAt": "2026-12-31T02:13:12.580Z"
+      "fetchedAt": "2026-12-31T04:24:08.188Z"
     },
     {
       "id": "burn_restrictions",
       "status": "ok",
-      "fetchedAt": "2026-12-31T02:13:13.052Z"
+      "fetchedAt": "2026-12-31T04:24:08.485Z"
     },
     {
       "id": "space_weather",
       "status": "ok",
-      "fetchedAt": "2026-12-31T02:13:13.191Z"
+      "fetchedAt": "2026-12-31T04:24:08.654Z"
     },
     {
       "id": "colo_smoke_outlook",
       "status": "ok",
-      "fetchedAt": "2026-12-31T02:13:13.377Z"
+      "fetchedAt": "2026-12-31T04:24:08.905Z"
     },
     {
       "id": "firms",
       "status": "ok",
-      "fetchedAt": "2026-12-31T02:13:13.711Z"
+      "fetchedAt": "2026-12-31T04:24:09.113Z"
     },
     {
       "id": "cbrfc",
       "status": "ok",
-      "fetchedAt": "2026-12-31T02:13:17.016Z"
+      "fetchedAt": "2026-12-31T04:24:12.355Z"
     }
   ],
   "locationCount": 338,
