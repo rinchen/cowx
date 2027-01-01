@@ -1,116 +1,118 @@
 {
-  "generatedAt": "2027-01-01T16:10:45.154Z",
+  "generatedAt": "2027-01-01T18:15:38.785Z",
   "version": "1.2.0",
   "sources": [
     {
       "id": "openmeteo",
       "status": "ok",
-      "fetchedAt": "2027-01-01T16:01:55.221Z"
+      "fetchedAt": "2027-01-01T18:05:34.380Z"
     },
     {
       "id": "openmeteo_aq",
       "status": "ok",
-      "fetchedAt": "2027-01-01T16:08:13.799Z"
+      "fetchedAt": "2027-01-01T18:12:54.713Z"
     },
     {
       "id": "openmeteo_climatology",
       "status": "skipped",
-      "fetchedAt": "2027-01-01T16:08:13.929Z"
+      "fetchedAt": "2027-01-01T18:12:54.845Z"
     },
     {
       "id": "nws",
       "status": "ok",
-      "fetchedAt": "2027-01-01T16:08:20.215Z"
+      "fetchedAt": "2027-01-01T18:12:59.949Z"
     },
     {
       "id": "coagmet",
       "status": "ok",
-      "fetchedAt": "2027-01-01T16:08:20.767Z"
+      "fetchedAt": "2027-01-01T18:13:00.357Z"
     },
     {
       "id": "aviation",
-      "status": "ok",
-      "fetchedAt": "2027-01-01T16:08:21.724Z"
+      "status": "error",
+      "fetchedAt": "2027-01-01T18:13:00.621Z",
+      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) for https://aviationweather.gov/api/data/metar?ids=KDEN%2CKAPA%2CKBJC%2CKBDU%2CKLMO%2CKFNL%2CKGXY%2CKAEJ%2CKCOS%2CKPUB%2CKCSM%2CKANK%2CKLXV%2CKHDN%2CKCAG%2CKRIL%2CKEGE%2CKASE%2CKGWS%2CKGJT%2CKDRO%2CKMTJ%2CKTEX%2CKGUC%2CKPSO%2CKCEZ%2CKALS%2CKTAD%2CKSTK%2CKFMM%2CKAKO%2CKITR%2CKLIC%2CKCYS%2CKLAA%2CKJNB%2CKLHX&format=json"
     },
     {
       "id": "airgradient",
       "status": "ok",
-      "fetchedAt": "2027-01-01T16:08:23.402Z"
+      "fetchedAt": "2027-01-01T18:13:02.088Z"
     },
     {
       "id": "airnow",
       "status": "ok",
-      "fetchedAt": "2027-01-01T16:09:49.306Z"
+      "fetchedAt": "2027-01-01T18:14:21.202Z"
     },
     {
       "id": "usgs",
-      "status": "ok",
-      "fetchedAt": "2027-01-01T16:09:56.518Z"
+      "status": "error",
+      "fetchedAt": "2027-01-01T18:14:25.804Z",
+      "error": "fetch failed (ECONNRESET) for https://waterservices.usgs.gov/nwis/iv/?format=json&stateCd=CO&parameterCd=00060,00065,00010&siteStatus=active&siteType=ST"
     },
     {
       "id": "snotel",
       "status": "ok",
-      "fetchedAt": "2027-01-01T16:10:12.646Z"
+      "fetchedAt": "2027-01-01T18:15:07.032Z"
     },
     {
       "id": "cdot",
       "status": "ok",
-      "fetchedAt": "2027-01-01T16:10:13.464Z"
+      "fetchedAt": "2027-01-01T18:15:08.806Z"
     },
     {
       "id": "cotrip",
       "status": "ok",
-      "fetchedAt": "2027-01-01T16:10:31.977Z"
+      "fetchedAt": "2027-01-01T18:15:26.544Z"
     },
     {
       "id": "cwop",
       "status": "partial",
-      "fetchedAt": "2027-01-01T16:10:39.627Z"
+      "fetchedAt": "2027-01-01T18:15:33.474Z"
     },
     {
       "id": "hms",
       "status": "partial",
-      "fetchedAt": "2027-01-01T16:10:39.758Z",
+      "fetchedAt": "2027-01-01T18:15:33.668Z",
       "error": "no HMS polygons near Colorado"
     },
     {
       "id": "spc_firewx",
       "status": "ok",
-      "fetchedAt": "2027-01-01T16:10:40.264Z"
+      "fetchedAt": "2027-01-01T18:15:33.963Z"
     },
     {
       "id": "nifc_fires",
       "status": "ok",
-      "fetchedAt": "2027-01-01T16:10:40.475Z"
+      "fetchedAt": "2027-01-01T18:15:34.175Z"
     },
     {
       "id": "burn_restrictions",
       "status": "ok",
-      "fetchedAt": "2027-01-01T16:10:41.024Z"
+      "fetchedAt": "2027-01-01T18:15:34.518Z"
     },
     {
       "id": "space_weather",
       "status": "ok",
-      "fetchedAt": "2027-01-01T16:10:41.112Z"
+      "fetchedAt": "2027-01-01T18:15:34.718Z"
     },
     {
       "id": "colo_smoke_outlook",
       "status": "ok",
-      "fetchedAt": "2027-01-01T16:10:41.435Z"
+      "fetchedAt": "2027-01-01T18:15:34.922Z"
     },
     {
       "id": "firms",
       "status": "ok",
-      "fetchedAt": "2027-01-01T16:10:41.822Z"
+      "fetchedAt": "2027-01-01T18:15:35.122Z"
     },
     {
       "id": "cbrfc",
       "status": "ok",
-      "fetchedAt": "2027-01-01T16:10:45.154Z"
+      "fetchedAt": "2027-01-01T18:15:38.785Z"
     }
   ],
   "locationCount": 338,
-  "apiCalls": 347,
+  "apiCalls": 346,
   "forecastStaleCount": 0,
   "openmeteoCoverage": 338
 }
